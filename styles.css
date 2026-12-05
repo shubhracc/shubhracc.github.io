@@ -59,7 +59,7 @@ h1, h2, h3 { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 4
 .links { display: grid; gap: 10px; grid-auto-rows: 1fr; }
 .links a {
   display: grid; place-items: center; text-decoration: none; color: var(--on-tile-3);
-  font: 400 16px "Archivo Black", sans-serif; text-transform: uppercase; letter-spacing: .08em;
+  font: 400 24px "Archivo Black", sans-serif; text-transform: uppercase; letter-spacing: .06em;
 }
 .sage { background: var(--tile-3); }
 .links a:hover { background: var(--tile-3-hover); color: var(--on-tile-3); }
@@ -133,6 +133,7 @@ model-viewer {
 @media (max-width: 900px) {
   .tiles { grid-template-columns: 1fr 1fr; }
   .links { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); min-height: 64px; }
+  .links a { font-size: 17px; }
   .project-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
