@@ -3,13 +3,18 @@
   ============================
   Free, cookie-free page counts. Stats are at https://<code>.goatcounter.com
   Change GOATCOUNTER_CODE to the code you signed up with. Set it to "" to
-  turn counting off. The admin page doesn't load this file, so your own
-  admin visits aren't counted.
+  turn counting off.
+
+  Your own visits aren't counted: any browser where you've unlocked
+  admin.html (or that has GoatCounter's own "skipgc" flag) is skipped.
 */
 const GOATCOUNTER_CODE = "shubhracc";
 
 (function () {
   if (!GOATCOUNTER_CODE) return;
+  try {
+    if (localStorage.getItem("gh_admin_token") || localStorage.getItem("skipgc") === "t") return;
+  } catch (e) {}
   // Pages here are hash routes (#/about, #/hf-printhead), so count those
   // ourselves instead of letting the script count only "/".
   window.goatcounter = { no_onload: true };
