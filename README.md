@@ -35,3 +35,9 @@ GitHub Pages: push to a public repo, then Settings → Pages → Deploy from bra
 `admin.html` is not linked anywhere. Open `https://shubhracc.github.io/admin.html`, paste a fine-grained GitHub key for this repo (Contents and Actions: read and write) and it unlocks only for the `shubhracc` account.
 - **Upload CAD:** pick a STEP file and fill in the details. It's committed to `uploads/`, and the GitHub Action (`.github/workflows/cad.yml`) converts it, ray-traces a card picture, adds it to `projects-added.js`, and deletes the upload.
 - **Colours:** colour pickers for everything in `colors.js`, previewed live. Saving commits `colors.js`; if CAD colours changed, the Action re-renders the card pictures.
+
+## Visitor counts
+
+`analytics.js` sends page views to GoatCounter (free, no cookies). Sign up at
+https://www.goatcounter.com with the code set in that file, then see stats at
+https://shubhracc.goatcounter.com. Each project page is counted separately.
