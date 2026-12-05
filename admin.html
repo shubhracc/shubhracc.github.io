@@ -51,6 +51,7 @@
       <div class="tabs" role="tablist">
         <button class="tab on" data-tab="upload" type="button">Upload CAD</button>
         <button class="tab" data-tab="colours" type="button">Colours</button>
+        <button class="tab" data-tab="stats" type="button">Visitors</button>
       </div>
 
       <!-- UPLOAD -->
@@ -104,6 +105,52 @@
         </div>
         <div id="colour-status" class="status" hidden></div>
       </div>
+      <div id="tab-stats" class="panel" hidden>
+        <div id="gc-setup">
+          <h2>Connect GoatCounter</h2>
+          <p class="msg">On shubhracc.goatcounter.com, open your name (top right) → API → New API key, tick <b>Read statistics</b>, and paste the key here. It's kept only in this browser.</p>
+          <form id="gc-form" class="row">
+            <input id="gc-key" type="password" autocomplete="off" placeholder="GoatCounter API key" required />
+            <button class="btn" type="submit">Connect</button>
+          </form>
+          <p id="gc-msg" class="msg"></p>
+        </div>
+        <div id="gc-dash" hidden>
+          <div class="row">
+            <select id="gc-range" style="max-width:200px;margin:0">
+              <option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option>
+              <option value="90">Last 90 days</option><option value="365">Last year</option>
+            </select>
+            <button class="btn ghost" id="gc-refresh" type="button">Refresh</button>
+            <button class="btn ghost" id="gc-forget" type="button">Forget key</button>
+            <span id="gc-status" class="msg"></span>
+          </div>
+          <div class="kpis">
+            <div><b id="k-views">–</b><span>Page views</span></div>
+            <div><b id="k-tracked">–</b><span>From your tracked links</span></div>
+            <div><b id="k-linkedin">–</b><span>From LinkedIn</span></div>
+            <div><b id="k-countries">–</b><span>Countries</span></div>
+          </div>
+          <h2>Views per day</h2>
+          <div id="gc-chart" class="chart"></div>
+
+          <h2 style="margin-top:28px">Tracked links</h2>
+          <p class="msg">Make one link per application, resume or post. When someone opens it, their visit is tagged with that name, so you can see which applications are getting looks.</p>
+          <form id="tl-form" class="row">
+            <input id="tl-name" placeholder="e.g. PVLabs co-op, Resume v3, LinkedIn post" required />
+            <button class="btn" type="submit">Make link</button>
+          </form>
+          <table class="stat-table" id="tl-table"><thead><tr><th>Name</th><th>Link to use</th><th class="n">Views</th><th></th></tr></thead><tbody></tbody></table>
+
+          <div class="stat-cols">
+            <div><h2>Where visitors came from</h2><table class="stat-table" id="t-refs"></table></div>
+            <div><h2>Pages they looked at</h2><table class="stat-table" id="t-pages"></table></div>
+            <div><h2>Countries</h2><table class="stat-table" id="t-loc"></table></div>
+            <div><h2>Devices</h2><table class="stat-table" id="t-sys"></table></div>
+          </div>
+          <p class="msg" style="margin-top:20px">GoatCounter doesn't record IP addresses or cookies, so it can't name the people or companies who visit. Tracked links plus LinkedIn's own "who viewed your profile" are the best way to tell who's looking.</p>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -111,5 +158,6 @@
   <script src="projects-added.js"></script>
   <script src="cad.js"></script>
   <script src="admin.js"></script>
+  <script src="admin-stats.js"></script>
 </body>
 </html>

@@ -20,7 +20,8 @@ const GOATCOUNTER_CODE = "shubhracc";
   window.goatcounter = { no_onload: true };
   function count() {
     if (window.goatcounter && window.goatcounter.count) {
-      window.goatcounter.count({ path: location.pathname + location.search + location.hash });
+      // ?ref=... stays out of the page name; GoatCounter reads it as the source.
+      window.goatcounter.count({ path: location.pathname + location.hash });
     }
   }
   const s = document.createElement("script");

@@ -59,8 +59,8 @@ if (token) unlock();
 /* ---------- tabs ---------- */
 document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
   document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === t));
-  $("#tab-upload").hidden = t.dataset.tab !== "upload";
-  $("#tab-colours").hidden = t.dataset.tab !== "colours";
+  document.querySelectorAll("[id^=tab-]").forEach((p) => { p.hidden = p.id !== "tab-" + t.dataset.tab; });
+  document.dispatchEvent(new CustomEvent("admin-tab", { detail: t.dataset.tab }));
 }));
 
 /* ---------- progress of the GitHub Action ---------- */
