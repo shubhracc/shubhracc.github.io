@@ -15,7 +15,12 @@ let loadedOnce = false;
 async function gc(path, params = {}) {
   const url = new URL(GC + path);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
-  const res = await fetch(url, { headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" } });
+  let res;
+  try {
+    res = await fetch(url, { headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" } });
+  } catch (e) {
+    throw new Error("the browser couldn't reach goatcounter.com. An ad blocker or tracking protection (uBlock, Brave shields, Edge 'Strict', Firefox) is probably blocking it. Allow goatcounter.com on this page and try again");
+  }
   if (res.status === 401) throw new Error("GoatCounter didn't accept that key");
   if (res.status === 403) throw new Error("that key needs the \"Read statistics\" permission");
   if (!res.ok) throw new Error("GoatCounter answered " + res.status);
