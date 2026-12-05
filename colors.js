@@ -55,7 +55,7 @@ const CAD_COLORS = {
   yellow:    "#e8d44d",
   green:     "#4f9a5a",
   blue:      "#2f6fe0",
-  lightblue: "#9cc3e6",
+  lightblue: "#4c88bd",
   purple:    "#7b5ac9",
   pink:      "#e07aa8",
 };
