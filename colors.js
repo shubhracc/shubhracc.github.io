@@ -7,19 +7,19 @@
 
 /* ---------- Website colours ---------- */
 const SITE_COLORS = {
-  light: {
-    background: "#ffffff",
-    text:       "#111111",
-    muted:      "#5c5c5c",   // dates, captions, small labels
-    tile1:      "#c9aaa4",   // mauve blocks
-    tile2:      "#f6e3e1",   // blush blocks (intro, project headers)
-    tile3:      "#9fbea0",   // sage blocks (buttons, top band)
-    tile3Hover: "#6f9572",
-    onTile3:    "#ffffff",   // text on the sage buttons
-    gridLines:  "#d6cecc",   // graph-paper lines
-    rule:       "#e4dcda",   // thin dividing lines
-    gearBig:    "#111111",
-    gearSmall:  "#9c7a73",
+  light: {   // drafting vellum: cool grey with safety orange
+    background: "#e6e9ec",
+    text:       "#15191d",
+    muted:      "#5d656e",
+    tile1:      "#b8c0c8",
+    tile2:      "#d6dbe0",
+    tile3:      "#e5531a",
+    tile3Hover: "#bf4310",
+    onTile3:    "#ffffff",
+    gridLines:  "#d0d5db",
+    rule:       "#d3d8dd",
+    gearBig:    "#15191d",
+    gearSmall:  "#e5531a",
   },
   dark: {   // graphite and safety orange
     background: "#161616",
