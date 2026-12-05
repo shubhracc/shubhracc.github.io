@@ -41,3 +41,7 @@ GitHub Pages: push to a public repo, then Settings → Pages → Deploy from bra
 `analytics.js` sends page views to GoatCounter (free, no cookies). Sign up at
 https://www.goatcounter.com with the code set in that file, then see stats at
 https://shubhracc.goatcounter.com. Each project page is counted separately.
+
+## Caching
+
+Script and style links carry `?v=<timestamp>` so browsers pick up new versions. Bump it after hand edits (the CAD pipeline bumps it itself).
