@@ -24,6 +24,21 @@
 */
 window.PROJECTS = [
   {
+    id: "hf-printhead",
+    title: "Multicolour toolhead for a belt printer",
+    when: "2025–2026",
+    where: "Personal project",
+    tags: ["Onshape", "SLA printing", "Mechanism design"],
+    summary:
+      "A toolhead I designed to get multicolour and multi-material printing working on a belted printer: SLA-printed body, Phaetus Rapido UHF hotend, and a built-in filament cutter.",
+    body: [
+      "Belt printers can print parts of any length, but they normally run one filament. To swap colours or materials mid-print, the old filament has to be cut cleanly above the hotend before the next one loads, so I built the cutter into the toolhead.",
+      "The toolhead body is SLA printed. It carries a Phaetus Rapido UHF hotend (heater core, heatsink, heatbreak clamp, thermistor and heater cartridge) and a lever-driven filament cutter on top.",
+    ],
+    cover: "assets/img/hf-printhead.webp",
+    media: [{ type: "model", src: "assets/models/hf-printhead.glb", orbit: "215deg 70deg auto", caption: "Toolhead with hotend and cutter" }],
+  },
+  {
     id: "rocketry-payload",
     title: "Rocketry payload",
     when: "Fall 2026",
