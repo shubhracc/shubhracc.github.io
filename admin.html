@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin · Shubhra Chowdhury</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="colors.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="./">Shubhra Chowdhury</a>
+    <div class="dim" aria-hidden="true"><span></span><em>admin</em><span></span></div>
+    <nav>
+      <a href="./">Back to site</a>
+      <button class="theme-btn" id="theme-btn" type="button">Dark mode</button>
+      <button class="theme-btn" id="lock-btn" type="button" hidden>Lock</button>
+    </nav>
+  </header>
+
+  <main class="view admin">
+    <!-- locked -->
+    <section id="locked" class="panel">
+      <h1>Unlock</h1>
+      <p>Paste your GitHub key. It only stays in this browser, and it only works if it belongs to the site's owner.</p>
+      <form id="unlock-form" class="row">
+        <input id="token" type="password" autocomplete="off" placeholder="github_pat_..." required />
+        <button class="btn" type="submit">Unlock</button>
+      </form>
+      <p id="unlock-msg" class="msg"></p>
+      <details>
+        <summary>How to make a key (once)</summary>
+        <ol>
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
+          <li>Name it "portfolio admin" and pick an expiry.</li>
+          <li>Repository access: <b>Only select repositories</b> → your site repo.</li>
+          <li>Permissions: <b>Contents: Read and write</b>, <b>Actions: Read and write</b>.</li>
+          <li>Generate, copy, paste it here.</li>
+        </ol>
+      </details>
+    </section>
+
+    <!-- unlocked -->
+    <section id="unlocked" hidden>
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-tab="upload" type="button">Upload CAD</button>
+        <button class="tab" data-tab="colours" type="button">Colours</button>
+      </div>
+
+      <!-- UPLOAD -->
+      <div id="tab-upload" class="panel">
+        <form id="upload-form" class="grid-form">
+          <label class="wide">STEP file (export from Onshape: right-click the tab → Export → STEP)
+            <input id="f-file" type="file" accept=".step,.stp" required />
+          </label>
+          <label class="wide">Add to
+            <select id="f-addto"><option value="">A new project</option></select>
+          </label>
+          <label class="new-only">Title <input id="f-title" placeholder="Multicolour toolhead" /></label>
+          <label class="new-only">Where <input id="f-where" placeholder="Personal project, McMaster Rocketry…" /></label>
+          <label class="new-only">When <input id="f-when" placeholder="Fall 2026" /></label>
+          <label class="new-only">Tags <input id="f-tags" placeholder="Onshape, CNC, Mechanism design" /></label>
+          <label class="wide new-only">One-line summary (for the card) <input id="f-summary" /></label>
+          <label class="wide new-only">Description (blank line between paragraphs) <textarea id="f-body" rows="5"></textarea></label>
+          <label class="wide">Caption under the 3D model <input id="f-caption" placeholder="Full assembly" /></label>
+          <div class="wide orbit">
+            <span>Starting view</span>
+            <label>Around <input id="f-theta" type="range" min="0" max="360" value="35" /> <output id="o-theta">35°</output></label>
+            <label>Up/down <input id="f-phi" type="range" min="5" max="175" value="70" /> <output id="o-phi">70°</output></label>
+          </div>
+          <label class="check wide"><input id="f-keep" type="checkbox" /> Keep the model's own colours (don't use the CAD colours)</label>
+          <div class="wide"><button class="btn" type="submit">Upload and render</button></div>
+        </form>
+        <div id="upload-status" class="status" hidden></div>
+      </div>
+
+      <!-- COLOURS -->
+      <div id="tab-colours" class="panel" hidden>
+        <p>Changes preview live on this page. Save writes <code>colors.js</code>; if you changed CAD colours, the card pictures are re-rendered automatically (a few minutes).</p>
+        <div class="colour-cols">
+          <div><h2>Site · light</h2><div id="c-light" class="swatches"></div></div>
+          <div><h2>Site · dark</h2><div id="c-dark" class="swatches"></div></div>
+          <div><h2>CAD</h2><div id="c-cad" class="swatches"></div></div>
+        </div>
+        <div class="preview-row">
+          <div class="preview-tiles">
+            <div style="background:var(--tile-1)">Tile 1</div>
+            <div style="background:var(--tile-2)">Tile 2</div>
+            <div style="background:var(--tile-3);color:var(--on-tile-3)">Tile 3</div>
+          </div>
+          <model-viewer id="cad-preview" src="assets/models/payload-bay.glb" camera-controls auto-rotate
+            camera-orbit="30deg 75deg auto" environment-image="assets/studio.hdr" tone-mapping="neutral"
+            exposure="1.2" shadow-intensity="1" interaction-prompt="none" loading="eager" reveal="auto"></model-viewer>
+        </div>
+        <div class="row">
+          <button class="btn" id="save-colours" type="button">Save colours</button>
+          <button class="btn ghost" id="reset-colours" type="button">Undo changes</button>
+        </div>
+        <div id="colour-status" class="status" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="projects.js"></script>
+  <script src="projects-added.js"></script>
+  <script src="cad.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

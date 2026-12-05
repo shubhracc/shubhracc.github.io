@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shubhra Chowdhury</title>
+  <meta name="description" content="Shubhra Chowdhury, mechanical engineering student at McMaster. Parts, drawings and projects." />
+  <meta property="og:title" content="Shubhra Chowdhury" />
+  <meta property="og:description" content="Mechanical engineering student at McMaster. Parts, drawings and projects." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23f6e3e1%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%229%22 fill=%22none%22 stroke=%22%23111111%22 stroke-width=%223%22/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="colors.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="#/">Shubhra Chowdhury</a>
+    <div class="dim" aria-hidden="true"><span></span><em>mechanical engineering</em><span></span></div>
+    <nav>
+      <a href="#/">Projects</a>
+      <a href="#/about">About</a>
+      <a href="https://www.linkedin.com/in/shubhrachow" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:shubhrac@hotmail.com">Email</a>
+      <button class="theme-btn" id="theme-btn" type="button">Dark mode</button>
+    </nav>
+    <p class="band">Design · testing · CAD · McMaster co-op</p>
+  </header>
+
+  <!-- Home -->
+  <main id="home" class="view">
+    <section class="tiles">
+      <div class="tile grid-paper gears-tile">
+        <canvas id="gears" width="360" height="360" aria-hidden="true"></canvas>
+      </div>
+      <div class="tile blush intro">
+        <h1>Hi, I'm Shubhra.</h1>
+        <p>
+          I'm in second year mechanical engineering (co-op) at McMaster. I've
+          spent two terms at Mosaic Manufacturing working on 3D printers, test
+          rigs and cost reduction, and I'm on the payload team at McMaster
+          Rocketry.
+        </p>
+        <p>This is where I keep the things I've designed. Most of the models are live, so you can drag them around.</p>
+      </div>
+      <div class="tile links">
+        <a class="sage" href="#/about">About</a>
+        <a class="sage" href="https://www.linkedin.com/in/shubhrachow" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="sage" href="mailto:shubhrac@hotmail.com">Email</a>
+      </div>
+    </section>
+
+    <h2 class="label">Projects</h2>
+    <div id="project-grid" class="project-grid"></div>
+
+    <h2 class="label">Other things I've worked on</h2>
+    <ul id="project-list" class="project-list"></ul>
+  </main>
+
+  <!-- One project -->
+  <main id="project" class="view" hidden></main>
+
+  <!-- About -->
+  <main id="about" class="view" hidden>
+    <section class="about">
+      <h1>About</h1>
+      <p>
+        I like the part of engineering where a design meets a test and
+        something gives. At Mosaic I ran fatigue and lifetime analyses, broke
+        printer parts on purpose to find out why they failed, and built the cost
+        model that brought one of our parts back in-house.
+      </p>
+
+      <h2 class="label">Work</h2>
+      <dl class="cv">
+        <dt>May – Sep 2026</dt>
+        <dd>
+          <strong>Engineering co-op, Mosaic Manufacturing.</strong>
+          Cost model that moved a part in-house at about 60% lower cost.
+          Fatigue and lifetime testing to release a new product, then a
+          cost-down of about 75% on it. Design review of a cyclic prosthetic
+          loader against ISO 10328:2016.
+        </dd>
+        <dt>May – Aug 2024</dt>
+        <dd>
+          <strong>Engineering intern, Mosaic Manufacturing.</strong>
+          Stress testing and failure analysis on 3D printers. Tested firmware
+          that cut vibration by 70% and print times by 40–50%.
+        </dd>
+        <dt>Sep 2026 –</dt>
+        <dd><strong>Payload sub-team, McMaster Rocketry.</strong></dd>
+        <dt>2021 – 2025</dt>
+        <dd><strong>Mechanical lead, Arctos Robotics (FIRST).</strong></dd>
+      </dl>
+
+      <h2 class="label">Tools</h2>
+      <p>
+        Onshape, SolidWorks, Fusion 360, Inventor and AutoCAD. Python and some
+        C++. GD&amp;T, DFM, fatigue and load calcs, Excel cost models. 3D
+        printing, PCB layout, and parts for 3-axis CNC.
+      </p>
+
+      <h2 class="label">Contact</h2>
+      <p>
+        <a href="mailto:shubhrac@hotmail.com">shubhrac@hotmail.com</a> ·
+        <a href="https://www.linkedin.com/in/shubhrachow" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Shubhra Chowdhury</span>
+    <span>Hamilton, ON</span>
+    <span id="year"></span>
+  </footer>
+
+  <!-- full-size drawing viewer -->
+  <div id="lightbox" hidden><img alt="" /></div>
+
+  <script src="projects.js"></script>
+  <script src="projects-added.js"></script>
+  <script src="cad.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

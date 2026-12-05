@@ -1,0 +1,201 @@
+// Admin page: upload CAD and change colours. Everything goes through the GitHub
+// API with your own key, so only the repo owner can change anything.
+{
+const OWNER = "shubhracc";
+const REPO = "shubhracc.github.io";
+const BRANCH = "main";
+const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+
+const $ = (s) => document.querySelector(s);
+const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let token = "";
+try { token = localStorage.getItem("gh_admin_token") || ""; } catch (e) {}
+
+async function gh(path, opts = {}) {
+  const res = await fetch(path.startsWith("http") ? path : API + path, {
+    ...opts,
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "Content-Type": "application/json", ...(opts.headers || {}) },
+  });
+  if (!res.ok) throw new Error(`${res.status} ${(await res.json().catch(() => ({}))).message || res.statusText}`);
+  return res.status === 204 ? null : res.json();
+}
+const b64utf8 = (s) => btoa(unescape(encodeURIComponent(s)));
+const fileB64 = (file) => new Promise((ok, bad) => {
+  const r = new FileReader();
+  r.onload = () => ok(String(r.result).split(",")[1]);
+  r.onerror = bad;
+  r.readAsDataURL(file);
+});
+
+/* ---------- theme button (same as the site) ---------- */
+function syncThemeButton() { $("#theme-btn").textContent = document.documentElement.dataset.theme === "dark" ? "Light mode" : "Dark mode"; }
+$("#theme-btn").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applySiteTheme(next); try { localStorage.setItem("theme", next); } catch (e) {}
+  syncThemeButton();
+});
+syncThemeButton();
+
+/* ---------- unlock ---------- */
+async function unlock() {
+  $("#unlock-msg").textContent = "Checking…";
+  try {
+    const me = await gh("https://api.github.com/user");
+    if (me.login.toLowerCase() !== OWNER.toLowerCase()) throw new Error(`this key belongs to ${me.login}, not ${OWNER}`);
+    const repo = await gh("");
+    if (!repo.permissions || !repo.permissions.push) throw new Error("this key can't write to the repo");
+    try { localStorage.setItem("gh_admin_token", token); } catch (e) {}
+    $("#locked").hidden = true; $("#unlocked").hidden = false; $("#lock-btn").hidden = false;
+    fillProjects(); loadColours();
+  } catch (e) {
+    $("#unlock-msg").textContent = "Couldn't unlock: " + e.message;
+    token = ""; try { localStorage.removeItem("gh_admin_token"); } catch (e2) {}
+  }
+}
+$("#unlock-form").addEventListener("submit", (e) => { e.preventDefault(); token = $("#token").value.trim(); unlock(); });
+$("#lock-btn").addEventListener("click", () => { try { localStorage.removeItem("gh_admin_token"); } catch (e) {} location.reload(); });
+if (token) unlock();
+
+/* ---------- tabs ---------- */
+document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === t));
+  $("#tab-upload").hidden = t.dataset.tab !== "upload";
+  $("#tab-colours").hidden = t.dataset.tab !== "colours";
+}));
+
+/* ---------- progress of the GitHub Action ---------- */
+async function watchRun(sha, box, doneText) {
+  const steps = (state) => `<ol>
+    <li class="done">Sent to GitHub</li>
+    <li class="${state >= 1 ? "done" : ""}">Converting and ray-tracing${state === 1 ? "…" : ""}</li>
+    <li class="${state >= 2 ? "done" : ""}">Publishing the site${state === 2 ? "…" : ""}</li></ol>`;
+  box.hidden = false; box.innerHTML = "Waiting for GitHub to start…" + steps(0);
+  for (let i = 0; i < 240; i++) {
+    await new Promise((r) => setTimeout(r, 5000));
+    let runs;
+    try { runs = (await gh(`/actions/runs?head_sha=${sha}&per_page=10`)).workflow_runs; } catch (e) { continue; }
+    const run = runs.find((r) => r.name === "CAD pipeline");
+    if (!run) continue;
+    const link = `<a href="${esc(run.html_url)}" target="_blank" rel="noopener">details</a>`;
+    if (run.status !== "completed") { box.innerHTML = `Working (usually 3–6 minutes) · ${link}` + steps(1); continue; }
+    if (run.conclusion !== "success") { box.innerHTML = `Something went wrong (${esc(run.conclusion)}). Open the ${link} to see why.`; return; }
+    box.innerHTML = `${doneText} The site updates about a minute after this. · ${link}` + steps(2);
+    return;
+  }
+  box.innerHTML += "<p>Still running. Check the Actions tab on GitHub.</p>";
+}
+
+/* ---------- upload ---------- */
+function fillProjects() {
+  const all = [...(window.ADDED_PROJECTS || []).filter((p) => p.id), ...(window.PROJECTS || [])];
+  $("#f-addto").innerHTML = `<option value="">A new project</option>` +
+    all.map((p) => `<option value="${esc(p.id)}">Add a model to: ${esc(p.title)}</option>`).join("");
+}
+function syncAddTo() { document.querySelectorAll(".new-only").forEach((el) => (el.hidden = !!$("#f-addto").value)); }
+$("#f-addto").addEventListener("change", syncAddTo);
+for (const k of ["theta", "phi"]) $(`#f-${k}`).addEventListener("input", (e) => ($(`#o-${k}`).textContent = e.target.value + "°"));
+
+$("#upload-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const file = $("#f-file").files[0];
+  const addTo = $("#f-addto").value;
+  const title = $("#f-title").value.trim();
+  if (!addTo && !title) { alertBox("Give the new project a title."); return; }
+  const btn = e.submitter || $("#upload-form button[type=submit]"); btn.disabled = true;
+  const box = $("#upload-status"); box.hidden = false; box.textContent = "Uploading…";
+  try {
+    const id = (title || addTo || file.name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "project";
+    const folder = `uploads/${id}-${Date.now().toString(36)}`;
+    const meta = {
+      id, addTo, title, where: $("#f-where").value.trim(), when: $("#f-when").value.trim(),
+      tags: $("#f-tags").value, summary: $("#f-summary").value.trim(), body: $("#f-body").value,
+      caption: $("#f-caption").value.trim() || title, keepColours: $("#f-keep").checked,
+      orbit: `${$("#f-theta").value}deg ${$("#f-phi").value}deg auto`,
+    };
+    const ref = await gh(`/git/ref/heads/${BRANCH}`);
+    const head = await gh(`/git/commits/${ref.object.sha}`);
+    box.textContent = `Uploading ${(file.size / 1048576).toFixed(1)} MB…`;
+    const stepBlob = await gh("/git/blobs", { method: "POST", body: JSON.stringify({ content: await fileB64(file), encoding: "base64" }) });
+    const metaBlob = await gh("/git/blobs", { method: "POST", body: JSON.stringify({ content: JSON.stringify(meta, null, 2), encoding: "utf-8" }) });
+    const tree = await gh("/git/trees", { method: "POST", body: JSON.stringify({ base_tree: head.tree.sha, tree: [
+      { path: `${folder}/model.step`, mode: "100644", type: "blob", sha: stepBlob.sha },
+      { path: `${folder}/meta.json`, mode: "100644", type: "blob", sha: metaBlob.sha },
+    ] }) });
+    const commit = await gh("/git/commits", { method: "POST", body: JSON.stringify({ message: `Upload CAD: ${title || addTo}`, tree: tree.sha, parents: [ref.object.sha] }) });
+    await gh(`/git/refs/heads/${BRANCH}`, { method: "PATCH", body: JSON.stringify({ sha: commit.sha }) });
+    $("#upload-form").reset(); syncAddTo();
+    await watchRun(commit.sha, box, addTo ? "Model added." : `"${esc(title)}" is ready.`);
+  } catch (err) {
+    box.textContent = "Upload failed: " + err.message;
+  } finally { btn.disabled = false; }
+});
+function alertBox(t) { const b = $("#upload-status"); b.hidden = false; b.textContent = t; }
+
+/* ---------- colours ---------- */
+let coloursText = "", coloursSha = "", work = null, original = null;
+const BLOCKS = {
+  light: (t) => [t.indexOf("light: {"), t.indexOf("}", t.indexOf("light: {"))],
+  dark: (t) => [t.indexOf("dark: {"), t.indexOf("}", t.indexOf("dark: {"))],
+  cad: (t) => [t.indexOf("const CAD_COLORS"), t.indexOf("};", t.indexOf("const CAD_COLORS"))],
+};
+function readBlock(t, name) {
+  const [a, b] = BLOCKS[name](t);
+  return Object.fromEntries([...t.slice(a, b).matchAll(/(\w+):\s*"(#[0-9a-fA-F]{6})"/g)].map((m) => [m[1], m[2].toLowerCase()]));
+}
+function writeBlock(t, name, values) {
+  const [a, b] = BLOCKS[name](t);
+  let part = t.slice(a, b);
+  for (const [k, v] of Object.entries(values)) part = part.replace(new RegExp(`(\\b${k}:\\s*")#[0-9a-fA-F]{6}(")`), `$1${v}$2`);
+  return t.slice(0, a) + part + t.slice(b);
+}
+async function loadColours() {
+  try {
+    const f = await gh(`/contents/colors.js?ref=${BRANCH}`);
+    coloursText = decodeURIComponent(escape(atob(f.content.replace(/\n/g, ""))));
+    coloursSha = f.sha;
+  } catch (e) { $("#colour-status").hidden = false; $("#colour-status").textContent = "Couldn't read colors.js: " + e.message; return; }
+  original = { light: readBlock(coloursText, "light"), dark: readBlock(coloursText, "dark"), cad: readBlock(coloursText, "cad") };
+  work = JSON.parse(JSON.stringify(original));
+  renderSwatches(); applyPreview();
+}
+const pretty = (k) => k.replace(/([A-Z0-9])/g, " $1").replace(/^./, (c) => c.toUpperCase());
+function renderSwatches() {
+  for (const name of ["light", "dark", "cad"]) {
+    $(`#c-${name}`).innerHTML = Object.entries(work[name]).map(([k, v]) => `
+      <label class="swatch"><input type="color" value="${esc(v)}" data-b="${name}" data-k="${esc(k)}" />
+        <span>${esc(pretty(k))}</span><input type="text" value="${esc(v)}" data-b="${name}" data-k="${esc(k)}" maxlength="7" /></label>`).join("");
+  }
+}
+document.addEventListener("input", (e) => {
+  const el = e.target; if (!el.dataset || !el.dataset.b) return;
+  const v = el.value.trim().toLowerCase();
+  if (!/^#[0-9a-f]{6}$/.test(v)) return;
+  work[el.dataset.b][el.dataset.k] = v;
+  el.closest(".swatch").querySelectorAll("input").forEach((i) => { if (i !== el) i.value = v; });
+  applyPreview();
+});
+function applyPreview() {
+  if (!work) return;
+  Object.assign(SITE_COLORS.light, work.light); Object.assign(SITE_COLORS.dark, work.dark);
+  Object.assign(CAD_COLORS, work.cad);
+  applySiteTheme(document.documentElement.dataset.theme || "light");
+  const mv = $("#cad-preview"); if (mv.model) recolourModel(mv);
+}
+$("#reset-colours").addEventListener("click", () => { work = JSON.parse(JSON.stringify(original)); renderSwatches(); applyPreview(); });
+$("#save-colours").addEventListener("click", async (e) => {
+  const btn = e.target; btn.disabled = true;
+  const box = $("#colour-status"); box.hidden = false; box.textContent = "Saving…";
+  try {
+    let t = coloursText;
+    for (const name of ["light", "dark", "cad"]) t = writeBlock(t, name, work[name]);
+    if (t === coloursText) { box.textContent = "Nothing changed."; return; }
+    const cadChanged = JSON.stringify(work.cad) !== JSON.stringify(original.cad);
+    const res = await gh("/contents/colors.js", { method: "PUT", body: JSON.stringify({ message: "Change colours", content: b64utf8(t), sha: coloursSha, branch: BRANCH }) });
+    coloursText = t; coloursSha = res.content.sha; original = JSON.parse(JSON.stringify(work));
+    if (cadChanged) await watchRun(res.commit.sha, box, "Colours saved and card pictures re-rendered.");
+    else box.textContent = "Saved. The site updates in about a minute.";
+  } catch (err) {
+    box.textContent = "Save failed: " + err.message;
+  } finally { btn.disabled = false; }
+});
+}

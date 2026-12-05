@@ -1,0 +1,6 @@
+cadquery-ocp
+trimesh
+numpy
+scipy
+pillow
+bpy==5.3.0

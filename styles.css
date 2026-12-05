@@ -1,0 +1,154 @@
+/* Colours come from colors.js. Edit them there, not here. */
+
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 16px/1.6 "Archivo", system-ui, sans-serif;
+}
+a { color: var(--text); text-underline-offset: 3px; }
+a:hover { color: var(--muted); }
+h1, h2, h3 { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 400; line-height: 1.1; }
+
+.top, .view, .foot { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* header: big name over a dimension line, like a drawing title */
+.top { text-align: center; padding-top: 40px; }
+.top .name {
+  font: 400 clamp(34px, 7vw, 64px)/1 "Archivo Black", sans-serif;
+  text-transform: uppercase; text-decoration: none; letter-spacing: -.01em;
+}
+.dim { display: flex; align-items: center; gap: 12px; max-width: 520px; margin: 12px auto 18px; }
+.dim span { flex: 1; height: 1px; background: var(--text); position: relative; }
+.dim span:first-child::before, .dim span:last-child::after {
+  content: ""; position: absolute; top: -6px; width: 1px; height: 13px; background: var(--text);
+}
+.dim span:first-child::before { left: 0; }
+.dim span:last-child::after { right: 0; }
+.dim em { font: 500 12px "Archivo", sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+.top nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 28px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+.top nav a { text-decoration: none; color: var(--muted); }
+.top nav a:hover { color: var(--text); }
+.band {
+  margin: 16px 0 0; padding: 7px 12px; background: var(--tile-3);
+  font: 700 13px "Archivo", sans-serif; text-transform: uppercase; letter-spacing: .16em;
+}
+
+.label {
+  font-size: 15px; text-transform: uppercase; letter-spacing: .04em;
+  margin: 48px 0 16px; display: inline-block; border-bottom: 3px solid var(--text); padding-bottom: 2px;
+}
+
+/* home tiles */
+.tiles { display: grid; grid-template-columns: 1fr 1.25fr .7fr; gap: 10px; margin-top: 10px; }
+.tile { min-height: 300px; }
+.grid-paper {
+  background:
+    linear-gradient(var(--grid-lines) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, var(--grid-lines) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--background);
+  border: 1px solid var(--grid-lines);
+}
+.gears-tile { display: grid; place-items: center; padding: 10px; }
+#gears { width: 100%; max-width: 330px; height: auto; }
+.blush { background: var(--tile-2); }
+.intro { padding: 26px 26px 20px; }
+.intro h1 { font-size: 28px; margin: 0 0 14px; text-transform: uppercase; }
+.intro p { margin: 0 0 12px; }
+.links { display: grid; gap: 10px; grid-auto-rows: 1fr; }
+.links a {
+  display: grid; place-items: center; text-decoration: none; color: var(--on-tile-3);
+  font: 400 16px "Archivo Black", sans-serif; text-transform: uppercase; letter-spacing: .08em;
+}
+.sage { background: var(--tile-3); }
+.links a:hover { background: var(--tile-3-hover); color: var(--on-tile-3); }
+
+/* project cards: coloured blocks with a black label, like the reference */
+.project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.card { display: block; position: relative; text-decoration: none; color: var(--text); }
+.card .cover { aspect-ratio: 1; position: relative; overflow: hidden; }
+.card:nth-child(4n+1) .cover { background: var(--tile-1); }
+.card:nth-child(4n+2) .cover { background: var(--tile-2); }
+.card:nth-child(4n+3) .cover { background: var(--tile-3); }
+.card:nth-child(4n+4) .cover { background-color: var(--background); }
+.card:nth-child(4n+4) .cover { background:
+    linear-gradient(var(--grid-lines) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, var(--grid-lines) 1px, transparent 1px) 0 0 / 22px 22px, var(--background); }
+.card .cover img { position: absolute; inset: 56px 22px 22px; width: calc(100% - 44px); height: calc(100% - 78px); object-fit: contain; transition: transform .35s; }
+.card:hover .cover img { transform: scale(1.05); }
+.card h3 {
+  position: absolute; top: 14px; left: 14px; margin: 0; padding: 5px 9px;
+  background: var(--background); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; line-height: 1.2;
+  max-width: calc(100% - 28px);
+}
+.card .meta { margin: 10px 0 2px; }
+.card p { margin: 0; color: var(--text); font-size: 15px; }
+.meta { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+
+.project-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--text); }
+.project-list li { display: grid; grid-template-columns: 260px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.project-list strong { font-weight: 700; }
+.project-list p { margin: 0; }
+
+/* project page */
+.back { display: inline-block; margin: 30px 0 14px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+.project-head { background: var(--tile-2); padding: 28px; }
+.project-head h1 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 6px; text-transform: uppercase; }
+.project-head p { margin: 0 0 12px; max-width: 46em; }
+.tags { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+figure { margin: 20px 0; }
+figcaption { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 8px; }
+model-viewer {
+  width: 100%; height: min(70vh, 560px); --poster-color: transparent;
+  background:
+    linear-gradient(var(--grid-lines) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--grid-lines) 1px, transparent 1px) 0 0 / 24px 24px, var(--background);
+  border: 1px solid var(--grid-lines);
+}
+.photo { width: 100%; display: block; }
+.sheets { display: grid; gap: 12px; }
+.sheets img { width: 100%; border: 1px solid var(--grid-lines); cursor: zoom-in; }
+
+/* about */
+.about { max-width: 46em; padding-top: 20px; }
+.about h1 { font-size: 34px; text-transform: uppercase; margin: 20px 0 12px; }
+.cv { display: grid; grid-template-columns: 130px 1fr; gap: 14px 20px; margin: 0; }
+.cv dt { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding-top: 3px; }
+.cv dd { margin: 0; }
+
+.foot {
+  display: flex; gap: 24px; margin-top: 70px; padding-top: 14px; padding-bottom: 40px;
+  border-top: 1px solid var(--text); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted);
+}
+.foot span:last-child { margin-left: auto; }
+
+#lightbox {
+  position: fixed; inset: 0; background: rgba(17, 17, 17, .85); display: grid; place-items: center;
+  padding: 24px; cursor: zoom-out; z-index: 20;
+}
+#lightbox[hidden] { display: none; }
+#lightbox img { max-width: 100%; max-height: 100%; background: #fff; }
+
+@media (max-width: 900px) {
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .links { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); min-height: 64px; }
+  .project-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .tiles, .project-grid { grid-template-columns: 1fr; }
+  .tile { min-height: 0; }
+  #gears { max-width: 220px; }
+  .project-list li, .cv { grid-template-columns: 1fr; gap: 4px; }
+  .project-head { padding: 20px; }
+}
+
+/* light/dark switch */
+.theme-btn {
+  background: none; border: 1px solid var(--muted); color: var(--muted); border-radius: 999px;
+  font: 500 12px "Archivo", sans-serif; text-transform: uppercase; letter-spacing: .08em;
+  padding: 3px 12px; cursor: pointer;
+}
+.theme-btn:hover { color: var(--text); border-color: var(--text); }
+.card model-viewer { position: absolute; inset: 56px 22px 22px; width: auto; height: auto; background: transparent; border: 0; }
+html, body { transition: background-color .25s, color .25s; }

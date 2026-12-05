@@ -1,0 +1,111 @@
+/*
+  PROJECTS
+  --------
+  Every project on the site comes from this list. To add one, copy a block,
+  change the text, and drop its files in assets/. Nothing else needs editing.
+
+  id       short name used in the link, e.g. #/rocketry-payload
+  title    shown on the card and the project page
+  when     free text, e.g. "Summer 2026"
+  where    who it was for (company, team, course)
+  tags     a few tools or skills
+  summary  one or two sentences for the card
+  body     paragraphs for the project page (optional)
+  coverModel  optional .glb to spin on the card instead of the picture (heavier
+              home page; the picture shows while it loads)
+  recolor  false = keep the model's own colours instead of CAD_COLORS
+  cover    picture for the card, e.g. "assets/img/x.png". Projects without one
+           go in the plain list under "Other things I've worked on".
+  media    what the project page shows, in order (optional):
+             { type: "model",   src: "assets/models/x.glb", caption: "...", orbit: "35deg 70deg auto" }
+               (orbit is optional: the starting view, as left-right angle, up-down angle, distance)
+             { type: "image",   src: "assets/img/x.jpg",    caption: "..." }
+             { type: "drawing", pages: ["...-1.png", "...-2.png"], pdf: "assets/drawings/x.pdf", caption: "..." }
+*/
+window.PROJECTS = [
+  {
+    id: "rocketry-payload",
+    title: "Rocketry payload",
+    when: "Fall 2026",
+    where: "McMaster Rocketry",
+    tags: ["Drawings", "Machining", "Aluminum 6061"],
+    summary:
+      "Our payload breaks and rejoins tensile coupons mid-flight. I modified the actuator base for a shorter-stroke actuator and drew it up for the machine shop.",
+    body: [
+      "The payload fractures tensile coupons during the flight and rejoins them, so we can see how the material behaves under real launch loads. I worked on the deformation models for the coupons and on bringing the payload's weight down, with parts designed for 3-axis CNC.",
+      "This drawing changes the actuator base to fit a 40 mm stroke actuator instead of a 50 mm one: 5 mm milled off each end to a final length of 75 mm, with the four M3 holes left exactly where they are. The notes are in English and Chinese because the part was going to an overseas shop.",
+    ],
+    cover: "assets/img/payload-bay.webp",
+    media: [
+      { type: "model", src: "assets/models/payload-bay.glb", orbit: "30deg 75deg auto", caption: "Payload bay assembly" },
+      { type: "image", src: "assets/img/payload-on-plate.png", caption: "Payload mechanism on its mounting plate (Onshape)" },
+      { type: "image", src: "assets/img/payload-mechanism.png", caption: "Mechanism on its own: stepper motor, lead screw and coupon holder" },
+      {
+        type: "drawing",
+        pages: ["assets/drawings/actuator-base-1.png", "assets/drawings/actuator-base-2.png"],
+        pdf: "assets/drawings/actuator-base.pdf",
+        caption: "Actuator base, 2 sheets",
+      },
+    ],
+  },
+  {
+    id: "scan-colours",
+    title: "Coloured 3D scans in Onshape",
+    when: "2026",
+    where: "Personal",
+    tags: ["Python", "FeatureScript", "3D scanning"],
+    summary:
+      "Onshape won't show a photo texture on a scanned mesh, so I split the scan into one part per colour and wrote a FeatureScript that paints them.",
+    body: [
+      "The Python script samples the scan's texture, groups it into 16 colours and cuts the mesh into one part per colour. A custom Onshape feature then gives each part its colour, so the board still looks like a board inside CAD.",
+    ],
+    cover: "assets/img/ps4-slim-board.png",
+    recolor: false,
+    media: [{ type: "model", src: "assets/models/ps4-slim-board.glb", recolor: false, caption: "PS4 Slim motherboard scan" }],
+  },
+  {
+    id: "bottle-opener",
+    title: "3D-printed bottle opener",
+    when: "Fall 2026",
+    where: "MECHENG 2C04",
+    tags: ["Onshape", "GD&T", "Costing"],
+    summary:
+      "Designed and printed under a 40 g filament limit, force-tested, costed, then redesigned to cut cost. Finished with a toleranced and a GD&T drawing set.",
+  },
+  {
+    id: "snack-tracker",
+    title: "Office snack tracker",
+    when: "",
+    where: "Personal",
+    tags: ["YOLO", "Python"],
+    summary:
+      "Trained YOLO models to spot someone taking a snack and leaving the kitchen with it, right about 90% of the time. A lot of the code was AI-assisted; the data collection and training were the part I learned from.",
+  },
+  {
+    id: "backup-sensor",
+    title: "Automotive backup sensor",
+    when: "",
+    where: "",
+    tags: ["Embedded", "PCB", "Python"],
+    summary:
+      "Three PCB revisions, firmware that improved measurement accuracy by about 10%, and detection thresholds tuned on real sensor data.",
+  },
+  {
+    id: "nozzle-calibration",
+    title: "Nozzle offset calibration",
+    when: "",
+    where: "",
+    tags: ["Computer vision", "C++", "Linux"],
+    summary:
+      "Vision software that finds each nozzle on a multi-nozzle printer and works out the axis offsets, tested to ±0.001 mm.",
+  },
+  {
+    id: "frc",
+    title: "Arctos Robotics (FIRST)",
+    when: "2021–2025",
+    where: "Mechanical lead",
+    tags: ["CAD", "Prototyping"],
+    summary:
+      "Mechanical lead for four seasons: design, testing, and teaching newer members CAD. One of those seasons we qualified for the World Championship.",
+  },
+];
