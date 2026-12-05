@@ -31,4 +31,11 @@ const GOATCOUNTER_CODE = "shubhracc";
   s.onload = count;
   document.head.appendChild(s);
   window.addEventListener("hashchange", count);
+  // resume downloads show up in GoatCounter as the event "resume-download"
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href$=".pdf"]');
+    if (a && window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: /resume/i.test(a.getAttribute("href")) ? "resume-download" : "pdf: " + a.getAttribute("href"), event: true });
+    }
+  });
 })();
