@@ -14,7 +14,7 @@ h1, h2, h3 { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 4
 .top, .view, .foot { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
 /* header: big name over a dimension line, like a drawing title */
-.top { text-align: center; padding-top: 40px; }
+.top { text-align: center; padding-top: 40px; padding-bottom: 22px; }
 .top .name {
   font: 400 clamp(34px, 7vw, 64px)/1 "Archivo Black", sans-serif;
   text-transform: uppercase; text-decoration: none; letter-spacing: -.01em;
@@ -30,10 +30,6 @@ h1, h2, h3 { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 4
 .top nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 28px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
 .top nav a { text-decoration: none; color: var(--muted); }
 .top nav a:hover { color: var(--text); }
-.band {
-  margin: 16px 0 0; padding: 7px 12px; background: var(--tile-3);
-  font: 700 13px "Archivo", sans-serif; text-transform: uppercase; letter-spacing: .16em;
-}
 
 .label {
   font-size: 15px; text-transform: uppercase; letter-spacing: .04em;
