@@ -132,7 +132,7 @@ model-viewer {
 
 @media (max-width: 900px) {
   .tiles { grid-template-columns: 1fr 1fr; }
-  .links { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); min-height: 64px; }
+  .links { grid-column: 1 / -1; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 64px; }
   .links a { font-size: 17px; }
   .project-grid { grid-template-columns: 1fr 1fr; }
 }

@@ -120,7 +120,10 @@ async function load() {
 
     // pages, merged by name (/#/ and / are both Home)
     const pages = {};
-    for (const h of hits.hits || []) { if (h.event) continue; const n = pageName(h.path || ""); pages[n] = (pages[n] || 0) + (h.count || 0); }
+    for (const h of hits.hits || []) {
+      const n = h.event ? (h.path === "resume-download" ? "Resume downloaded" : null) : pageName(h.path || "");
+      if (n) pages[n] = (pages[n] || 0) + (h.count || 0);
+    }
     table("#t-pages", Object.entries(pages).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count), "Page");
 
     // sources
