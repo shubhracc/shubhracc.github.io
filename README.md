@@ -45,3 +45,9 @@ https://shubhracc.goatcounter.com. Each project page is counted separately.
 ## Caching
 
 Script and style links carry `?v=<timestamp>` so browsers pick up new versions. Bump it after hand edits (the CAD pipeline bumps it itself).
+
+## Editing text and adding files (admin page)
+
+- **Edit text** tab: every word on the home and About pages (stored in `content.js`), plus each project's title, text, tags, card picture, captions and order (`projects.js`). Nothing is saved until you press Save.
+- **New project / files** tab: start a project or add to one. Text, PDFs, pictures, videos and other files go up straight away; a STEP file goes through the GitHub Action (convert + ray-trace) with any other files riding along.
+- Uploaded files land in `assets/files/<project>/` and are public.

@@ -5,7 +5,7 @@ const VIEWER = `environment-image="assets/studio.hdr" tone-mapping="neutral" exp
   shadow-intensity="1" shadow-softness="0.5"`;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (sel) => document.querySelector(sel);
-const esc = (s = "") => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = (s = "") => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const metaLine = (p) => [p.where, p.when].filter(Boolean).map(esc).join(" · ");
 
 $("#year").textContent = new Date().getFullYear();
@@ -21,6 +21,23 @@ const PROJECTS_ALL = (() => {
   }
   return list;
 })();
+
+/* ---------- site text from content.js ---------- */
+function renderText() {
+  const T = window.SITE_TEXT || {};
+  const paras = (v) => (Array.isArray(v) ? v : String(v || "").split(/\n\s*\n/)).filter((x) => x.trim()).map((x) => `<p>${esc(x)}</p>`).join("");
+  document.querySelectorAll("[data-t]").forEach((el) => { if (T[el.dataset.t] != null) el.textContent = T[el.dataset.t]; });
+  document.querySelectorAll("[data-p]").forEach((el) => { el.innerHTML = paras(T[el.dataset.p]); });
+  const hrefs = { email: T.email && "mailto:" + T.email, linkedin: T.linkedin, resume: T.resume };
+  document.querySelectorAll("[data-link]").forEach((el) => {
+    const h = hrefs[el.dataset.link];
+    if (h) el.href = h; else if (el.dataset.link === "resume") el.hidden = true;
+    if (el.dataset.show === "email" && T.email) el.textContent = T.email;
+  });
+  const band = document.querySelector(".band"); if (band) band.hidden = !T.band;
+  $("#cv").innerHTML = (T.work || []).map((w) => `<dt>${esc(w.when || "")}</dt>
+    <dd><strong>${esc(w.title || "")}</strong> ${esc(w.text || "")}</dd>`).join("");
+}
 
 /* ---------- home page ---------- */
 function renderHome() {
@@ -66,6 +83,18 @@ function mediaBlock(m) {
     return `<figure><div class="sheets">${m.pages
       .map((src, i) => `<img src="${src}" alt="Sheet ${i + 1}" loading="lazy" />`).join("")}</div>
       <figcaption>${esc(m.caption || "Drawing")}${pdf}</figcaption></figure>`;
+  }
+  if (m.type === "pdf") {
+    return `<figure><object class="pdf" data="${m.src}#view=FitH" type="application/pdf">
+        <a href="${m.src}" target="_blank" rel="noopener">Open the PDF</a></object>
+      <figcaption>${esc(m.caption || "PDF")} · <a href="${m.src}" target="_blank" rel="noopener">Open full size</a></figcaption></figure>`;
+  }
+  if (m.type === "video") {
+    return `<figure><video class="photo" src="${m.src}" controls playsinline preload="metadata"></video>${cap}</figure>`;
+  }
+  if (m.type === "file") {
+    const name = m.src.split("/").pop();
+    return `<p class="file-link"><a href="${m.src}" download>↓ ${esc(m.caption || name)}</a> <span class="meta">${esc(name.split(".").pop().toUpperCase())}</span></p>`;
   }
   return "";
 }
@@ -182,5 +211,6 @@ syncThemeButton();
   })();
 })();
 
+renderText();
 renderHome();
 route();

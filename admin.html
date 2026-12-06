@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet" />
-  <script src="colors.js?v=202612052021"></script>
-  <link rel="stylesheet" href="styles.css?v=202612052021" />
-  <link rel="stylesheet" href="admin.css?v=202612052021" />
+  <script src="colors.js?v=202612061357"></script>
+  <link rel="stylesheet" href="styles.css?v=202612061357" />
+  <link rel="stylesheet" href="admin.css?v=202612061357" />
   <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 </head>
 <body>
@@ -49,7 +49,8 @@
     <!-- unlocked -->
     <section id="unlocked" hidden>
       <div class="tabs" role="tablist">
-        <button class="tab on" data-tab="upload" type="button">Upload CAD</button>
+        <button class="tab on" data-tab="upload" type="button">New project / files</button>
+        <button class="tab" data-tab="edit" type="button">Edit text</button>
         <button class="tab" data-tab="colours" type="button">Colours</button>
         <button class="tab" data-tab="stats" type="button">Visitors</button>
       </div>
@@ -57,9 +58,6 @@
       <!-- UPLOAD -->
       <div id="tab-upload" class="panel">
         <form id="upload-form" class="grid-form">
-          <label class="wide">STEP file (export from Onshape: right-click the tab → Export → STEP)
-            <input id="f-file" type="file" accept=".step,.stp" required />
-          </label>
           <label class="wide">Add to
             <select id="f-addto"><option value="">A new project</option></select>
           </label>
@@ -69,17 +67,35 @@
           <label class="new-only">Tags <input id="f-tags" placeholder="Onshape, CNC, Mechanism design" /></label>
           <label class="wide new-only">One-line summary (for the card) <input id="f-summary" /></label>
           <label class="wide new-only">Description (blank line between paragraphs) <textarea id="f-body" rows="5"></textarea></label>
-          <label class="wide">Caption under the 3D model <input id="f-caption" placeholder="Full assembly" /></label>
-          <div class="wide orbit">
-            <span>Starting view</span>
-            <label>Around <input id="f-theta" type="range" min="0" max="360" value="35" /> <output id="o-theta">35°</output></label>
-            <label>Up/down <input id="f-phi" type="range" min="5" max="175" value="70" /> <output id="o-phi">70°</output></label>
+
+          <h2 class="wide" style="margin:10px 0 0">Files <span class="hint">(all optional, and you can do both)</span></h2>
+          <label class="wide">Other files: PDFs, drawings, pictures, videos, anything
+            <input id="f-extra" type="file" multiple />
+          </label>
+          <div id="f-extra-list" class="wide"></div>
+
+          <label class="wide">3D model: STEP file (Onshape: right-click the tab → Export → STEP)
+            <input id="f-file" type="file" accept=".step,.stp" />
+          </label>
+          <div class="wide step-only" hidden>
+            <div class="grid-form">
+              <label class="wide">Caption under the 3D model <input id="f-caption" placeholder="Full assembly" /></label>
+              <div class="wide orbit">
+                <span>Starting view</span>
+                <label>Around <input id="f-theta" type="range" min="0" max="360" value="35" /> <output id="o-theta">35°</output></label>
+                <label>Up/down <input id="f-phi" type="range" min="5" max="175" value="70" /> <output id="o-phi">70°</output></label>
+              </div>
+              <label class="check wide"><input id="f-keep" type="checkbox" /> Keep the model's own colours (don't use the CAD colours)</label>
+            </div>
           </div>
-          <label class="check wide"><input id="f-keep" type="checkbox" /> Keep the model's own colours (don't use the CAD colours)</label>
-          <div class="wide"><button class="btn" type="submit">Upload and render</button></div>
+          <p class="wide hint">Everything you upload here is public on the site and in the GitHub repo.</p>
+          <div class="wide"><button class="btn" type="submit" id="upload-btn">Add to site</button></div>
         </form>
         <div id="upload-status" class="status" hidden></div>
       </div>
+
+      <!-- EDIT TEXT -->
+      <div id="tab-edit" class="panel" hidden><div id="edit-root"></div></div>
 
       <!-- COLOURS -->
       <div id="tab-colours" class="panel" hidden>
@@ -154,10 +170,11 @@
     </section>
   </main>
 
-  <script src="projects.js?v=202612052021"></script>
-  <script src="projects-added.js?v=202612052021"></script>
-  <script src="cad.js?v=202612052021"></script>
-  <script src="admin.js?v=202612052021"></script>
-  <script src="admin-stats.js?v=202612052021"></script>
+  <script src="projects.js?v=202612061357"></script>
+  <script src="projects-added.js?v=202612061357"></script>
+  <script src="cad.js?v=202612061357"></script>
+  <script src="admin.js?v=202612061357"></script>
+  <script src="admin-edit.js?v=202612061357"></script>
+  <script src="admin-stats.js?v=202612061357"></script>
 </body>
 </html>

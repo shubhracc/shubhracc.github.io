@@ -46,7 +46,8 @@ async function unlock() {
     if (!repo.permissions || !repo.permissions.push) throw new Error("this key can't write to the repo");
     try { localStorage.setItem("gh_admin_token", token); } catch (e) {}
     $("#locked").hidden = true; $("#unlocked").hidden = false; $("#lock-btn").hidden = false;
-    fillProjects(); loadColours();
+    loadColours();
+    document.dispatchEvent(new CustomEvent("admin-unlocked"));
   } catch (e) {
     $("#unlock-msg").textContent = "Couldn't unlock: " + e.message;
     token = ""; try { localStorage.removeItem("gh_admin_token"); } catch (e2) {}
@@ -85,51 +86,99 @@ async function watchRun(sha, box, doneText) {
   box.innerHTML += "<p>Still running. Check the Actions tab on GitHub.</p>";
 }
 
-/* ---------- upload ---------- */
+/* ---------- new project / add files ---------- */
+// The project list comes from GitHub (admin-edit.js loads it), not the cached page.
 function fillProjects() {
-  const all = [...(window.ADDED_PROJECTS || []).filter((p) => p.id), ...(window.PROJECTS || [])];
+  const keep = $("#f-addto").value;
+  const all = (window.adminRepo && window.adminRepo.projects) || [];
   $("#f-addto").innerHTML = `<option value="">A new project</option>` +
-    all.map((p) => `<option value="${esc(p.id)}">Add a model to: ${esc(p.title)}</option>`).join("");
+    all.map((p) => `<option value="${esc(p.id)}">Add to: ${esc(p.title)}</option>`).join("");
+  $("#f-addto").value = keep;
 }
+document.addEventListener("repo-loaded", fillProjects);
 function syncAddTo() { document.querySelectorAll(".new-only").forEach((el) => (el.hidden = !!$("#f-addto").value)); }
 $("#f-addto").addEventListener("change", syncAddTo);
 for (const k of ["theta", "phi"]) $(`#f-${k}`).addEventListener("input", (e) => ($(`#o-${k}`).textContent = e.target.value + "°"));
+$("#f-file").addEventListener("change", () => { document.querySelector(".step-only").hidden = !$("#f-file").files.length; });
+
+// a caption box for every extra file
+$("#f-extra").addEventListener("change", () => {
+  const { kindOf } = window.adminFiles;
+  $("#f-extra-list").innerHTML = [...$("#f-extra").files].map((f, i) => `
+    <div class="extra-row"><span class="kind">${esc(kindOf(f.name))}</span>
+      <span class="hint">${esc(f.name)} · ${(f.size / 1048576).toFixed(1)} MB</span>
+      <input data-cap="${i}" placeholder="Caption (optional)" value="${esc(f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " "))}" /></div>`).join("");
+});
 
 $("#upload-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const file = $("#f-file").files[0];
+  const repo = window.adminRepo, { safeName, kindOf } = window.adminFiles;
+  const step = $("#f-file").files[0];
+  const extras = [...$("#f-extra").files];
   const addTo = $("#f-addto").value;
   const title = $("#f-title").value.trim();
   if (!addTo && !title) { alertBox("Give the new project a title."); return; }
-  const btn = e.submitter || $("#upload-form button[type=submit]"); btn.disabled = true;
+  if (addTo && !step && !extras.length) { alertBox("Pick at least one file to add."); return; }
+  const big = [...extras, step].filter(Boolean).find((f) => f.size > 90 * 1048576);
+  if (big) { alertBox(`${big.name} is over 90 MB, which GitHub won't take. Make it smaller first.`); return; }
+  const btn = $("#upload-btn"); btn.disabled = true;
   const box = $("#upload-status"); box.hidden = false; box.textContent = "Uploading…";
+  const caps = [...document.querySelectorAll("#f-extra-list [data-cap]")].map((i) => i.value.trim());
+  const files = extras.map((f, i) => ({ f, name: safeName(f.name) || `file-${i}`, caption: caps[i] || "" }));
+  const slug = (title || addTo).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "project";
   try {
-    const id = (title || addTo || file.name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "project";
-    const folder = `uploads/${id}-${Date.now().toString(36)}`;
-    const meta = {
-      id, addTo, title, where: $("#f-where").value.trim(), when: $("#f-when").value.trim(),
-      tags: $("#f-tags").value, summary: $("#f-summary").value.trim(), body: $("#f-body").value,
-      caption: $("#f-caption").value.trim() || title, keepColours: $("#f-keep").checked,
-      orbit: `${$("#f-theta").value}deg ${$("#f-phi").value}deg auto`,
-    };
-    const ref = await gh(`/git/ref/heads/${BRANCH}`);
-    const head = await gh(`/git/commits/${ref.object.sha}`);
-    box.textContent = `Uploading ${(file.size / 1048576).toFixed(1)} MB…`;
-    const stepBlob = await gh("/git/blobs", { method: "POST", body: JSON.stringify({ content: await fileB64(file), encoding: "base64" }) });
-    const metaBlob = await gh("/git/blobs", { method: "POST", body: JSON.stringify({ content: JSON.stringify(meta, null, 2), encoding: "utf-8" }) });
-    const tree = await gh("/git/trees", { method: "POST", body: JSON.stringify({ base_tree: head.tree.sha, tree: [
-      { path: `${folder}/model.step`, mode: "100644", type: "blob", sha: stepBlob.sha },
-      { path: `${folder}/meta.json`, mode: "100644", type: "blob", sha: metaBlob.sha },
-    ] }) });
-    const commit = await gh("/git/commits", { method: "POST", body: JSON.stringify({ message: `Upload CAD: ${title || addTo}`, tree: tree.sha, parents: [ref.object.sha] }) });
-    await gh(`/git/refs/heads/${BRANCH}`, { method: "PATCH", body: JSON.stringify({ sha: commit.sha }) });
-    $("#upload-form").reset(); syncAddTo();
-    await watchRun(commit.sha, box, addTo ? "Model added." : `"${esc(title)}" is ready.`);
+    if (step) {
+      // a 3D model goes through the GitHub Action (convert + ray-trace); extra files ride along
+      const folder = `uploads/${slug}-${Date.now().toString(36)}`;
+      const meta = {
+        id: slug, addTo, title, where: $("#f-where").value.trim(), when: $("#f-when").value.trim(),
+        tags: $("#f-tags").value, summary: $("#f-summary").value.trim(), body: $("#f-body").value,
+        caption: $("#f-caption").value.trim() || title, keepColours: $("#f-keep").checked,
+        orbit: `${$("#f-theta").value}deg ${$("#f-phi").value}deg auto`,
+        files: files.map(({ name, caption }) => ({ name, caption })),
+      };
+      box.textContent = "Uploading the files to GitHub…";
+      const sha = await repo.commit([
+        { path: `${folder}/model.step`, file: step },
+        { path: `${folder}/meta.json`, text: JSON.stringify(meta, null, 2) },
+        ...files.map(({ f, name }) => ({ path: `${folder}/files/${name}`, file: f })),
+      ], `Upload: ${title || addTo}`, { checkProjects: false });
+      resetUpload();
+      await watchRun(sha, box, addTo ? "Added." : `"${esc(title)}" is ready.`);
+    } else {
+      // no 3D model: commit the files and the project text straight away
+      await repo.load();
+      let p = repo.projects.find((x) => x.id === addTo);
+      if (!p) {
+        let id = slug, n = 2; while (repo.projects.some((x) => x.id === id)) id = `${slug}-${n++}`;
+        p = { id, title, when: $("#f-when").value.trim(), where: $("#f-where").value.trim(),
+          tags: $("#f-tags").value.split(",").map((t) => t.trim()).filter(Boolean), summary: $("#f-summary").value.trim(),
+          body: $("#f-body").value.split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean), media: [] };
+        repo.projects.unshift(p);
+      }
+      p.media = p.media || [];
+      const commitFiles = files.map(({ f, name, caption }) => {
+        const path = `assets/files/${p.id}/${name}`;
+        const type = kindOf(name) === "step" ? "file" : kindOf(name);
+        p.media.push({ type, src: path, caption });
+        if (!p.cover && type === "image") p.cover = path;
+        return { path, file: f };
+      });
+      box.textContent = "Uploading…";
+      await repo.commit([{ path: "projects.js", text: repo.projectsFile() }, ...commitFiles], `Add ${addTo ? "files to" : "project"}: ${p.title}`);
+      await repo.load();
+      resetUpload();
+      box.innerHTML = `Done. ${addTo ? "The files are on" : `"${esc(p.title)}" is on`} the site in about a minute. You can change the text and order in the Edit text tab.`;
+    }
   } catch (err) {
     box.textContent = "Upload failed: " + err.message;
   } finally { btn.disabled = false; }
 });
+function resetUpload() { $("#upload-form").reset(); $("#f-extra-list").innerHTML = ""; document.querySelector(".step-only").hidden = true; syncAddTo(); }
 function alertBox(t) { const b = $("#upload-status"); b.hidden = false; b.textContent = t; }
+
+// shared with admin-edit.js
+window.adminGH = gh; window.adminFileB64 = fileB64;
 
 /* ---------- colours ---------- */
 let coloursText = "", coloursSha = "", work = null, original = null;

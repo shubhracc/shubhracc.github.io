@@ -1,2 +1,2 @@
-// Written automatically by the admin page's upload pipeline. Safe to edit by hand.
+// No longer used: uploads now go straight into projects.js. Kept so old links don't break.
 window.ADDED_PROJECTS = [];
