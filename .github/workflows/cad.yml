@@ -73,7 +73,7 @@ jobs:
           # new ?v= on the script/style links so browsers fetch the new files
           V=$(date -u +%Y%m%d%H%M)
           sed -i -E 's#\?v=[0-9]+"#?v='"$V"'"#g' index.html admin.html
-          git add -A assets projects-added.js uploads index.html admin.html || true
+          git add -A assets projects.js projects-added.js uploads index.html admin.html || true
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "CAD pipeline: $MSG"
           git pull --rebase origin main
