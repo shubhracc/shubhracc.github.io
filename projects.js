@@ -164,7 +164,7 @@ window.PROJECTS = [
       "C++",
       "Linux"
     ],
-    "summary": "Vision software that finds each nozzle on a multi-nozzle printer and works out the axis offsets, tested to ±0.001 mm."
+    "summary": "Vision software that finds each nozzle on a multi-nozzle printer and works out the axis offsets, tested to ±0.01 mm."
   },
   {
     "id": "frc",
