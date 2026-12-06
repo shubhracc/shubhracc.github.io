@@ -17,8 +17,7 @@ window.SITE_TEXT = {
   "otherHeading": "Other things I've worked on",
   "aboutTitle": "About",
   "about": [
-    "I've always loved building things, and most of what I know came from the builds that didn't work the first time. A print warps, a part cracks on the test rig, a mechanism jams. I'd rather figure out why and go again than stop there, and the version that finally works is usually better than my first idea.",
-    "At Mosaic that meant running fatigue and lifetime analyses, breaking printer parts on purpose to see how they failed, and building the cost model that brought one of our parts back in-house."
+    "I've always loved building things, and most of what I know came from the builds that didn't work the first time. A print warps, a part cracks on the test rig, a mechanism jams. I'd rather figure out why and go again than stop there, and the version that finally works is usually better than my first idea."
   ],
   "workHeading": "Work",
   "work": [
