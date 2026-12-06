@@ -104,9 +104,10 @@ window.PROJECTS = [
       "FeatureScript",
       "3D scanning"
     ],
-    "summary": "Onshape won't show a photo texture on a scanned mesh, so I split the scan into one part per colour and wrote a FeatureScript that paints them.",
+    "summary": "A low-poly scan of a PS4 Slim motherboard lost its mounting holes, but the scan's colours still showed them. Onshape can't import coloured meshes, so I wrote a script to bring the colours across.",
     "body": [
-      "The Python script samples the scan's texture, groups it into 16 colours and cuts the mesh into one part per colour. A custom Onshape feature then gives each part its colour, so the board still looks like a board inside CAD."
+      "This started as a 3D printed enclosure for a PS4 Slim motherboard. I scanned the board, but at low poly the mounting holes didn't come through in the geometry. They did show up in the scan's colours, so I needed those colours inside CAD.",
+      "Onshape can't import coloured meshes, so I needed a way to colour every triangle without ending up with thousands of parts. I wrote a Python script that samples the scan's texture, groups it into 16 colours and cuts the mesh into one part per colour. A custom Onshape feature (FeatureScript) then gives each part its colour, so the board still looks like a board inside CAD and I can design the enclosure around the holes."
     ],
     "cover": "assets/img/ps4-slim-board.png",
     "recolor": false,
