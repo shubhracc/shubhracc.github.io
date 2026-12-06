@@ -96,7 +96,7 @@ window.PROJECTS = [
   },
   {
     "id": "scan-colours",
-    "title": "Coloured 3D scans in Onshape",
+    "title": "PS4 Slim board: colour scan to CAD",
     "when": "2026",
     "where": "Personal",
     "tags": [
