@@ -6,7 +6,7 @@
 #define TRIG_CENTER  26
 #define TRIG_RIGHT   27
 
-#define ECHO_SHARED  13   // ONLY ONE ECHO PIN (shared)
+#define ECHO_SHARED  14   // ONLY ONE ECHO PIN (shared)
 
 // -------------------- DISPLAY SETUP --------------------
 TFT_eSPI tft = TFT_eSPI();
