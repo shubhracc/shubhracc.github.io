@@ -35,6 +35,7 @@ def kind_of(name):
     if ext in ("png", "jpg", "jpeg", "webp", "gif", "avif"): return "image"
     if ext == "pdf": return "pdf"
     if ext in ("mp4", "webm", "mov"): return "video"
+    if ext in ("py", "fs", "js", "c", "cpp", "h", "ino", "m", "txt", "csv"): return "code"
     return "file"
 
 def orbit_args(orbit):

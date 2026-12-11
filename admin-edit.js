@@ -65,6 +65,7 @@ const kindOf = (n) => {
   if (e === "pdf") return "pdf";
   if (["mp4", "webm", "mov"].includes(e)) return "video";
   if (["step", "stp"].includes(e)) return "step";
+  if (["py", "fs", "js", "c", "cpp", "h", "ino", "m", "txt", "csv"].includes(e)) return "code";
   return "file";
 };
 window.adminFiles = { safeName, kindOf };

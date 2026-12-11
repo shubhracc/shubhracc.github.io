@@ -92,6 +92,11 @@ function mediaBlock(m) {
   if (m.type === "video") {
     return `<figure><video class="photo" src="${m.src}" controls playsinline preload="metadata"></video>${cap}</figure>`;
   }
+  if (m.type === "code") {
+    const name = m.src.split("/").pop();
+    return `<details class="code" data-src="${m.src}"><summary>${esc(m.caption || name)} <span class="meta">${esc(name)}</span></summary>
+      <pre><code>Loading…</code></pre><p class="file-link"><a href="${m.src}" download>↓ Download ${esc(name)}</a></p></details>`;
+  }
   if (m.type === "file") {
     const name = m.src.split("/").pop();
     return `<p class="file-link"><a href="${m.src}" download>↓ ${esc(m.caption || name)}</a> <span class="meta">${esc(name.split(".").pop().toUpperCase())}</span></p>`;
@@ -132,6 +137,15 @@ function route() {
   window.scrollTo(0, 0);
 }
 addEventListener("hashchange", route);
+
+/* ---------- code files load when opened ---------- */
+document.addEventListener("toggle", async (e) => {
+  const d = e.target;
+  if (!d.matches || !d.matches("details.code") || !d.open || d.dataset.loaded) return;
+  d.dataset.loaded = "1";
+  try { d.querySelector("code").textContent = await (await fetch(d.dataset.src)).text(); }
+  catch (err) { d.querySelector("code").textContent = "Couldn't load the file. Use the download link."; }
+}, true);
 
 /* ---------- click a drawing sheet to see it full size ---------- */
 document.addEventListener("click", (e) => {

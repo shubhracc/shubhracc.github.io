@@ -26,6 +26,44 @@
 */
 window.PROJECTS = [
   {
+    "id": "line-robot",
+    "title": "Line drawing robot",
+    "when": "Fall 2026",
+    "where": "MECHENG 2C04, McMaster (team of four)",
+    "tags": [
+      "Onshape",
+      "GD&T",
+      "Mechanism design",
+      "3D printing"
+    ],
+    "summary": "A robot that draws lines in a set pattern with a single motor driving the wheels and lifting the marker. We took first place overall in weight and size in the class competition.",
+    "body": [
+      "The brief was a robot that draws lines in a designated pattern. We ran everything off one servo: a GT2 belt carries its motion to the drive axle, and the same drive turns a cam lobe that lifts and drops the marker, so the pen moves in step with the wheels.",
+      "Doing it all with one motor kept the robot small and light, and we took first place overall in weight and size in the class competition.",
+      "I drew the cam lobe with full GD&T: the pen-lift profile, the 40-tooth GT2 pulley built into it, and the mounting holes, toleranced for printing in PETG."
+    ],
+    "cover": "assets/img/line-robot.webp",
+    "media": [
+      {
+        "type": "model",
+        "src": "assets/models/line-robot.glb",
+        "orbit": "35deg 65deg auto",
+        "caption": "Full assembly: servo, belt drive, cam lobe and pen holder"
+      },
+      {
+        "type": "drawing",
+        "pages": [
+          "assets/drawings/cam-lobe-1.png",
+          "assets/drawings/cam-lobe-2.png",
+          "assets/drawings/cam-lobe-3.png",
+          "assets/drawings/cam-lobe-4.png"
+        ],
+        "pdf": "assets/drawings/cam-lobe.pdf",
+        "caption": "Cam lobe drawing with GD&T, 4 sheets"
+      }
+    ]
+  },
+  {
     "id": "hf-printhead",
     "title": "Multicolour toolhead for a belt printer",
     "when": "2025–2026",
@@ -117,6 +155,21 @@ window.PROJECTS = [
         "src": "assets/models/ps4-slim-board.glb",
         "recolor": false,
         "caption": "PS4 Slim motherboard scan"
+      },
+      {
+        "type": "code",
+        "src": "assets/files/scan-colours/ScanColours.fs",
+        "caption": "Onshape FeatureScript: paints each part from the colour table"
+      },
+      {
+        "type": "code",
+        "src": "assets/files/scan-colours/bake_scan_colours.py",
+        "caption": "Python: samples the texture, groups 16 colours, splits the mesh"
+      },
+      {
+        "type": "file",
+        "src": "assets/files/scan-colours/ScanColours.template.fs",
+        "caption": "FeatureScript template the Python script fills in"
       }
     ]
   },
