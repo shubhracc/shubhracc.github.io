@@ -35,11 +35,12 @@ const link = (id) => "#/" + encodeURIComponent(id);
 const VIEWER = `environment-image="neutral" tone-mapping="neutral" exposure="1.05" shadow-intensity="1" shadow-softness="0.8"`;
 
 function contents(p) {
-  const c = [];
+  const c = [], models = (p.media || []).filter((m) => m.type === "model").length;
+  const NUM = ["", "a", "two", "three", "four", "five"];
   for (const m of p.media || []) {
-    if (m.type === "model") c.push("a 3D model you can turn");
+    if (m.type === "model") c.push(models > 1 ? `${NUM[models] || models} 3D models you can turn` : "a 3D model you can turn");
     if (m.type === "drawing") c.push(`${(m.pages || []).length} drawing sheets`);
-    if (m.type === "image") c.push("photos");
+    if (m.type === "image") c.push("pictures");
     if (m.type === "code") c.push("the code");
   }
   const u = [...new Set(c)];
@@ -186,8 +187,10 @@ const LANG = {
   fs: { name: "FeatureScript", line: "//", kw: "FeatureScript import export const function returns return is var for in if else while continue break annotation precondition defineFeature true false undefined", types: "string number map boolean array Query Context Id" },
   py: { name: "Python", line: "#", kw: "def return if elif else for in import from as with while not and or None True False class try except finally lambda yield pass raise is global break continue", types: "int float str list dict tuple bool set self" },
   js: { name: "JavaScript", line: "//", kw: "const let var function return if else for of in while new class import export from true false null undefined async await", types: "" },
+  c: { name: "C++", line: "//", kw: "include define ifdef ifndef endif pragma if else for while do return switch case default break continue const static void true false struct class new delete sizeof unsigned signed HIGH LOW INPUT OUTPUT INPUT_PULLUP", types: "int long short float double char bool byte size_t uint8_t uint16_t uint32_t int8_t int16_t int32_t String" },
 };
-const langOf = (src) => ({ fs: "fs", py: "py", js: "js" }[src.split(".").pop().toLowerCase()]);
+LANG.ino = { ...LANG.c, name: "Arduino" };
+const langOf = (src) => ({ fs: "fs", py: "py", js: "js", c: "c", cpp: "c", h: "c", ino: "ino" }[src.split(".").pop().toLowerCase()]);
 function highlight(text, lang) {
   const L = LANG[lang];
   if (!L) return text.split("\n").map(esc);

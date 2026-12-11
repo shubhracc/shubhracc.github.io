@@ -185,6 +185,55 @@ window.PROJECTS = [
     ]
   },
   {
+    "id": "backup-sensor",
+    "title": "Automotive backup sensor",
+    "when": "2025",
+    "where": "Personal project",
+    "tags": [
+      "KiCad",
+      "ESP32",
+      "Arduino C++",
+      "Python"
+    ],
+    "summary": "A parking sensor for a 2011 Toyota Corolla: three ultrasonic sensors across the rear bumper, two boards I designed in KiCad, and a round screen that shows the closest distance in green, yellow or red.",
+    "body": [
+      "A parking sensor for a 2011 Toyota Corolla. Three waterproof SR04M ultrasonic sensors sit across the rear bumper, and a 1.28 inch round screen up front shows how far away the closest thing is, to the nearest 5 cm.",
+      "I designed both boards in KiCad. The sensor board lives at the back: it takes the three sensors and its own 5 V supply, and sends everything forward over a single Ethernet cable, with each signal sharing a twisted pair with a ground wire. The display board up front holds an ESP32 dev board, the other RJ45 jack and a 7-pin JST connector for the screen.",
+      "To get by with one echo pin and one cable, each sensor's echo line goes through a 1N4148 diode onto a shared line with a 10k pull-down. The ESP32 pings the sensors one at a time, 50 ms apart so they don't hear each other, times the echo that comes back and shows the closest of the three.",
+      "The number is green when the way is clear, yellow under 50 cm and red under 20 cm, where STOP comes up too. A bar along the bottom fills as you get closer, and if all three sensors time out the screen shows dashes instead of freezing on an old reading.",
+      "I logged real readings from the sensors and processed them in Python to tune the thresholds, catch bad readings and check the results. The firmware improved measurement accuracy by about 10%, and the boards went through three prototypes along the way."
+    ],
+    "cover": "assets/img/backup-sensor.webp",
+    "tint": "#cfe0d8",
+    "recolor": false,
+    "media": [
+      {
+        "type": "model",
+        "src": "assets/models/backup-sensor-rear.glb",
+        "orbit": "20deg 55deg auto",
+        "recolor": false,
+        "caption": "Sensor board: three sensor sockets, the diode OR on the echo lines, power in and the RJ45 out. Turn it over for a note on the back"
+      },
+      {
+        "type": "model",
+        "src": "assets/models/backup-sensor-display.glb",
+        "orbit": "20deg 55deg auto",
+        "recolor": false,
+        "caption": "Display board: sockets for an ESP32 dev board, the RJ45 from the sensors and a 7-pin JST for the round screen"
+      },
+      {
+        "type": "image",
+        "src": "assets/img/backup-sensor-screens.webp",
+        "caption": "The three screen states, redrawn from the firmware: clear, under 50 cm, and under 20 cm"
+      },
+      {
+        "type": "code",
+        "src": "assets/files/backup-sensor/backup_sensor.ino",
+        "caption": "ESP32 firmware: pings the three sensors in turn and draws the closest distance"
+      }
+    ]
+  },
+  {
     "id": "bottle-opener",
     "title": "3D-printed bottle opener",
     "when": "Fall 2026",
@@ -206,18 +255,6 @@ window.PROJECTS = [
       "Python"
     ],
     "summary": "Trained YOLO models to spot someone taking a snack and leaving the kitchen with it, right about 90% of the time. A lot of the code was AI-assisted; the data collection and training were the part I learned from."
-  },
-  {
-    "id": "backup-sensor",
-    "title": "Automotive backup sensor",
-    "when": "",
-    "where": "",
-    "tags": [
-      "Embedded",
-      "PCB",
-      "Python"
-    ],
-    "summary": "Three PCB revisions, firmware that improved measurement accuracy by about 10%, and detection thresholds tuned on real sensor data."
   },
   {
     "id": "nozzle-calibration",
