@@ -7,35 +7,31 @@
 
 /* ---------- Website colours ---------- */
 const SITE_COLORS = {
-  light: {   // drafting vellum: cool grey with safety orange
-    background: "#e6e9ec",
-    text:       "#15191d",
-    muted:      "#5d656e",
-    tile1:      "#b8c0c8",
-    tile2:      "#d6dbe0",
-    tile3:      "#e5531a",
-    tile3Hover: "#bf4310",
-    onTile3:    "#ffffff",
-    gridLines:  "#d0d5db",
-    rule:       "#d3d8dd",
-    gearBig:    "#15191d",
-    gearSmall:  "#e5531a",
+  light: {
+    background: "#f4f3f0",   // page
+    text:       "#1a1a1a",
+    muted:      "#5f5b56",   // dates, captions
+    accent:     "#e8571e",   // the orange opening and contact footer
+    onAccent:   "#1a1a1a",   // text on the orange
+    band:       "#1d1c1b",   // the dark About band
+    onBand:     "#f1eee9",   // text on the About band
+    lines:      "#d9d6d0",
+    panel:      "#ffffff",   // behind the 3D models and PDFs
   },
-  dark: {   // graphite and safety orange
-    background: "#161616",
-    text:       "#eeeae3",
-    muted:      "#9b958c",
-    tile1:      "#3a3733",
-    tile2:      "#24221f",
-    tile3:      "#ff6a2b",
-    tile3Hover: "#ff8550",
-    onTile3:    "#161616",
-    gridLines:  "#2a2825",
-    rule:       "#2a2825",
-    gearBig:    "#eeeae3",
-    gearSmall:  "#ff6a2b",
+  dark: {
+    background: "#131313",
+    text:       "#eeece8",
+    muted:      "#a8a39c",
+    accent:     "#e8571e",
+    onAccent:   "#1a1a1a",
+    band:       "#0b0b0b",
+    onBand:     "#f1eee9",
+    lines:      "#2c2b29",
+    panel:      "#1c1c1c",
   },
 };
+/* Each project's section colour is its "tint" in projects.js (or the admin
+   Edit text tab), not here. */
 
 /* ---------- CAD colours ----------
   Every part of every 3D model is sorted into one of these by its colour in

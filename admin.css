@@ -1,3 +1,10 @@
+/* admin.html still uses styles.css; these map its old colour names onto the
+   colours in colors.js */
+:root {
+  --tile-1: var(--lines); --tile-2: var(--panel); --tile-3: var(--accent); --tile-3-hover: var(--accent);
+  --on-tile-3: var(--on-accent); --grid-lines: var(--lines); --rule: var(--lines);
+  --gear-big: var(--text); --gear-small: var(--accent);
+}
 .admin { padding-top: 28px; }
 .panel { padding: 24px 0; }
 .admin h1 { font-size: 30px; text-transform: uppercase; margin: 0 0 10px; }

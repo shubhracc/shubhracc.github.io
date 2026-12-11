@@ -84,20 +84,18 @@ const field = (label, key, val, { area = false, rows = 4, wide = true, ph = "" }
 function renderSite() {
   const T = repo.text;
   $("#edit-site").innerHTML = `<div class="grid-form">
-    ${field("Name subtitle (under your name)", "subtitle", T.subtitle, { wide: false })}
-    ${field("Orange band (empty to hide)", "band", T.band, { wide: false })}
-    ${field("Intro heading", "introTitle", T.introTitle, { wide: false })}
+    ${field("Intro under your name (only the first paragraph shows)", "intro", joinParas(T.intro), { area: true })}
+    ${field("Line under the buttons, about the robot picture", "heroCaption", T.heroCaption, { wide: false })}
     ${field("Projects heading", "projectsHeading", T.projectsHeading, { wide: false })}
-    ${field("Intro (blank line between paragraphs)", "intro", joinParas(T.intro), { area: true })}
     ${field("Heading over the plain list", "otherHeading", T.otherHeading, { wide: false })}
-    ${field("About page title", "aboutTitle", T.aboutTitle, { wide: false })}
+    ${field("About heading", "aboutTitle", T.aboutTitle, { wide: false })}
     ${field("About (blank line between paragraphs)", "about", joinParas(T.about), { area: true, rows: 5 })}
     ${field("Work heading", "workHeading", T.workHeading, { wide: false })}
     ${field("Tools heading", "toolsHeading", T.toolsHeading, { wide: false })}
     <div class="wide"><span class="sub">Work entries</span><div id="work-rows"></div>
       <button class="btn ghost small" type="button" id="work-add">+ Add entry</button></div>
-    ${field("Tools (blank line between paragraphs)", "tools", joinParas(T.tools), { area: true, rows: 3 })}
-    ${field("Contact heading", "contactHeading", T.contactHeading, { wide: false })}
+    ${field("Tools (each sentence shows on its own line)", "tools", joinParas(T.tools), { area: true, rows: 3 })}
+    ${field("Line above your email at the bottom", "contactLine", T.contactLine, { wide: false })}
     ${field("Email", "email", T.email, { wide: false })}
     ${field("LinkedIn link", "linkedin", T.linkedin, { wide: false })}
     <label>Resume PDF <span class="hint">${esc(T.resume || "none")}</span>
@@ -144,6 +142,9 @@ function renderProject() {
       ${field("Link name (#/...)", "id", p.id, { wide: false })}
       ${field("Where", "where", p.where, { wide: false })}
       ${field("When", "when", p.when, { wide: false })}
+      <label>Section colour <span class="hint">the light-mode tint; dark mode is worked out from it</span>
+        <span class="row" style="margin:6px 0 0"><input type="color" data-k="tint" value="${esc(p.tint || "#d9e2dc")}" style="width:64px;height:40px;padding:2px" />
+        ${p.tint ? `<button class="btn ghost small" type="button" id="tint-clear">Use the default</button>` : `<span class="hint">default for now</span>`}</span></label>
       ${field("Tags (comma separated)", "tags", (p.tags || []).join(", "))}
       ${field("One-line summary (for the card)", "summary", p.summary, { area: true, rows: 2 })}
       ${field("Description (blank line between paragraphs)", "body", joinParas(p.body), { area: true, rows: 6 })}
@@ -204,11 +205,14 @@ document.addEventListener("click", (e) => {
   else if (b.dataset.mmove) { if (!move(P[sel].media, +b.closest(".media-row").dataset.i, +b.dataset.mmove)) return; renderProject(); }
   else if ("mdel" in b.dataset) { P[sel].media.splice(+b.closest(".media-row").dataset.i, 1); renderProject(); }
   else if (b.id === "cover-clear") { delete P[sel].cover; delete P[sel].coverModel; renderProject(); }
+  else if (b.id === "tint-clear") { delete P[sel].tint; renderProject(); }
   else if (b.id === "edit-reload") { pending = []; dirty = false; start(); return; }
   else if (b.id === "edit-save") { save(b); return; }
   else return;
   markDirty();
 });
+// once a section colour is picked, show the "Use the default" button
+document.addEventListener("change", (e) => { if (e.target.matches && e.target.matches('#proj-fields input[data-k="tint"]')) renderProject(); });
 // a second click confirms, so nothing is deleted by one slip
 function confirmInline(b, text) {
   if (b.dataset.armed) return true;

@@ -14,7 +14,10 @@
   body      paragraphs for the project page
   cover     picture for the card. Projects without one go in the plain list
             under "Other things I've worked on".
-  coverModel / coverOrbit  optional: spin a .glb on the card instead
+  tint      the colour of the project's section on the home page and its
+            page, as a light hex colour like "#b9cdf0" (dark mode is worked
+            out from it). Leave it out for a default.
+  coverOrbit  the camera angle used when the card picture is re-rendered
   recolor   false = keep the model's own colours instead of CAD_COLORS
   media     what the project page shows, in order:
     { "type": "model",   "src": "assets/models/x.glb", "caption": "...", "orbit": "35deg 70deg auto" }
@@ -23,6 +26,7 @@
     { "type": "pdf",     "src": "....pdf", "caption": "..." }   shown in a viewer
     { "type": "video",   "src": "....mp4", "caption": "..." }
     { "type": "file",    "src": "....zip", "caption": "..." }   download link
+    { "type": "code",    "src": "....py",  "caption": "..." }   coloured code viewer
 */
 window.PROJECTS = [
   {
@@ -43,6 +47,8 @@ window.PROJECTS = [
       "I drew the cam lobe with full GD&T: the pen-lift profile, the 40-tooth GT2 pulley built into it, and the mounting holes, toleranced for printing in PETG."
     ],
     "cover": "assets/img/line-robot.webp",
+    "tint": "#b9cdf0",
+    "coverOrbit": "32deg 68deg",
     "media": [
       {
         "type": "model",
@@ -79,6 +85,8 @@ window.PROJECTS = [
       "The toolhead body is SLA printed. It carries a Phaetus Rapido UHF hotend (heater core, heatsink, heatbreak clamp, thermistor and heater cartridge) and a lever-driven filament cutter on top."
     ],
     "cover": "assets/img/hf-printhead.webp",
+    "tint": "#f2d0c4",
+    "coverOrbit": "215deg 70deg",
     "media": [
       {
         "type": "model",
@@ -104,6 +112,8 @@ window.PROJECTS = [
       "This drawing changes the actuator base to fit a 40 mm stroke actuator instead of a 50 mm one: 5 mm milled off each end to a final length of 75 mm, with the four M3 holes left exactly where they are. The notes are in English and Chinese because the part was going to an overseas shop."
     ],
     "cover": "assets/img/payload-bay.webp",
+    "tint": "#e8d6b2",
+    "coverOrbit": "30deg 75deg",
     "media": [
       {
         "type": "model",
@@ -147,7 +157,8 @@ window.PROJECTS = [
       "This started as a 3D printed enclosure for a PS4 Slim motherboard. I scanned the board, but at low poly the mounting holes didn't come through in the geometry. They did show up in the scan's colours, so I needed those colours inside CAD.",
       "Onshape can't import coloured meshes, so I needed a way to colour every triangle without ending up with thousands of parts. I wrote a Python script that samples the scan's texture, groups it into 16 colours and cuts the mesh into one part per colour. A custom Onshape feature (FeatureScript) then gives each part its colour, so the board still looks like a board inside CAD and I can design the enclosure around the holes."
     ],
-    "cover": "assets/img/ps4-slim-board.png",
+    "cover": "assets/img/ps4-slim-board.webp",
+    "tint": "#d9d0ef",
     "recolor": false,
     "media": [
       {

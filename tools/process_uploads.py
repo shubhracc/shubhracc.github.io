@@ -42,17 +42,33 @@ def orbit_args(orbit):
     nums = re.findall(r"-?\d+(?:\.\d+)?", orbit or "35deg 70deg")
     return [nums[0], nums[1]] if len(nums) >= 2 else ["35", "70"]
 
+def soften(im, pad=0.16):
+    """Crop a transparent render around the object and fade its floor shadow into
+    a soft pool, so it sits on any background colour without a box edge."""
+    import numpy as np
+    A = np.asarray(im.convert("RGBA")).astype(np.float32); alpha = A[..., 3]
+    ys, xs = np.nonzero(alpha > 230)
+    if not len(xs): return im
+    x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+    w, h = x1 - x0, y1 - y0; pd = pad * max(w, h); H, W = alpha.shape
+    box = (int(max(0, x0 - pd)), int(max(0, y0 - pd * .6)), int(min(W, x1 + pd)), int(min(H, y1 + pd * 1.1)))
+    cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2 + .08 * h, w / 2 * 1.08 + 1, h / 2 * 1.05 + 1
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    t = np.clip((1.22 - np.sqrt(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2)) / .4, 0, 1); t = t * t * (3 - 2 * t)
+    A[..., 3] = np.where(alpha < 250, alpha * t, alpha)
+    A = A[box[1]:box[3], box[0]:box[2]]
+    hh, ww = A.shape[:2]; m = .05 * min(hh, ww)
+    ey = np.minimum(np.arange(hh), np.arange(hh)[::-1])[:, None]; ex = np.minimum(np.arange(ww), np.arange(ww)[::-1])[None, :]
+    d = np.minimum(np.minimum(ex, ey) / m, 1.0); A[..., 3] *= d * d * (3 - 2 * d)
+    return Image.fromarray(A.clip(0, 255).astype(np.uint8))
+
 def render_cover(glb, orbit, out_webp, keep_colours=False):
     tmp = tempfile.mktemp(suffix=".png")
-    args = [PY, "tools/render_still.py", glb, tmp, "--orbit", *orbit_args(orbit), "--size", "1200", "--samples", "96"]
+    args = [PY, "tools/render_still.py", glb, tmp, "--orbit", *orbit_args(orbit), "--size", "1500", "--samples", "96"]
     if keep_colours: args.append("--keep-colours")
     run(*args)
-    im = Image.open(tmp)
-    bb = im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
-    if bb:
-        p = 30; x0, y0, x1, y1 = bb
-        im = im.crop((max(0, x0 - p), max(0, y0 - p), min(im.width, x1 + p), min(im.height, y1 + p)))
-    im.thumbnail((900, 900))
+    im = soften(Image.open(tmp))
+    im.thumbnail((1400, 1400))
     im.save(os.path.join(ROOT, out_webp), "WEBP", quality=88, method=6)
     os.remove(tmp)
 

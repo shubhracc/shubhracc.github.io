@@ -1,18 +1,17 @@
 /*
   SITE TEXT
   =========
-  All the words on the home and About pages. Project text lives in projects.js.
+  All the words on the home page (the orange opening, About, Work, contact). Project text lives in projects.js.
   You can edit this by hand or from the admin page's "Edit" tab.
-  Lists of strings are paragraphs.
+  Lists of strings are paragraphs. Only the first intro paragraph shows under
+  your name.
 */
 window.SITE_TEXT = {
-  "subtitle": "Mechanical Engineering",
-  "band": "Design · testing · CAD · McMaster co-op",
-  "introTitle": "Hi, I'm Shubhra.",
   "intro": [
     "I'm in my second year of mechanical engineering (co-op) at McMaster. I've spent two terms at Mosaic Manufacturing working on 3D printers, test rigs and cost reduction, and now I'm on the payload team at McMaster Rocketry.",
     "This is where I keep the things I've designed. Most of the models are live, so you can drag them around and take a look."
   ],
+  "heroCaption": "Pictured: my team's line drawing robot, first place overall in weight and size",
   "projectsHeading": "Projects",
   "otherHeading": "Other things I've worked on",
   "aboutTitle": "About",
@@ -46,7 +45,7 @@ window.SITE_TEXT = {
   "tools": [
     "Onshape, SolidWorks, Fusion 360, Inventor and AutoCAD. Python and some C++. GD&T, DFM, fatigue and load calcs, Excel cost models. 3D printing, PCB layout, and parts for 3-axis CNC."
   ],
-  "contactHeading": "Contact",
+  "contactLine": "Want to talk about a co-op, a project or anything I've built?",
   "email": "shubhrac@hotmail.com",
   "linkedin": "https://www.linkedin.com/in/shubhrachow",
   "resume": "assets/docs/Shubhra_Chowdhury_Resume.pdf"
