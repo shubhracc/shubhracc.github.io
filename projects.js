@@ -84,13 +84,13 @@ window.PROJECTS = [
       "Belt printers can print parts of any length, but they normally run one filament. To swap colours or materials mid-print, the old filament has to be cut cleanly above the hotend before the next one loads, so I built the cutter into the toolhead.",
       "The toolhead body is SLA printed. It carries a Phaetus Rapido UHF hotend (heater core, heatsink, heatbreak clamp, thermistor and heater cartridge) and a lever-driven filament cutter on top."
     ],
-    "cover": "assets/img/hf-printhead.webp",
+    "cover": "assets/img/hf-printhead-v2.webp",
     "tint": "#f2d0c4",
     "coverOrbit": "215deg 70deg",
     "media": [
       {
         "type": "model",
-        "src": "assets/models/hf-printhead.glb",
+        "src": "assets/models/hf-printhead-v2.glb",
         "orbit": "215deg 70deg auto",
         "caption": "Toolhead with hotend and cutter"
       }
