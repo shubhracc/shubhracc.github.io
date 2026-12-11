@@ -13,6 +13,19 @@ h1, h2, h3 { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 4
 
 .top, .view, .foot { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
+/* the whole page sits on a drawing sheet: outer frame with zone numbers and
+   letters, inner border, like the sheets in the drawings themselves */
+.sheet { position: relative; max-width: 1200px; margin: 18px auto 40px; border: 1.5px solid var(--text); padding: 22px; }
+.sheet-inner { border: 1px solid var(--text); padding-bottom: 8px; }
+.zones > div { position: absolute; display: flex; font: 500 11px "Archivo", sans-serif; color: var(--muted); }
+.zones span { flex: 1; display: grid; place-items: center; position: relative; }
+.z-top, .z-bottom { left: 22px; right: 22px; height: 22px; }
+.z-top { top: 0; } .z-bottom { bottom: 0; }
+.z-left, .z-right { top: 22px; bottom: 22px; width: 22px; flex-direction: column; }
+.z-left { left: 0; } .z-right { right: 0; }
+.z-top span + span::before, .z-bottom span + span::before { content: ""; position: absolute; left: 0; top: 30%; height: 40%; border-left: 1px solid var(--text); }
+.z-left span + span::before, .z-right span + span::before { content: ""; position: absolute; top: 0; left: 30%; width: 40%; border-top: 1px solid var(--text); }
+
 /* header: big name over a dimension line, like a drawing title */
 .top { text-align: center; padding-top: 40px; }
 .top .name {
@@ -25,6 +38,13 @@ h1, h2, h3 { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 4
   content: ""; position: absolute; top: -6px; width: 1px; height: 13px; background: var(--text);
 }
 .dim span:first-child::before { left: 0; }
+.dim span:first-child { transform-origin: right; } .dim span:last-child { transform-origin: left; }
+@media (prefers-reduced-motion: no-preference) {
+  .dim span { animation: dim-draw .9s cubic-bezier(.2, .7, .2, 1) .15s both; }
+  .dim em { animation: dim-label .4s ease-out .9s both; }
+}
+@keyframes dim-draw { from { transform: scaleX(0); } }
+@keyframes dim-label { from { opacity: 0; } }
 .dim span:last-child::after { right: 0; }
 .dim em { font: 500 12px "Archivo", sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
 .top nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 28px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
@@ -82,20 +102,26 @@ h1, h2, h3 { font-family: "Archivo Black", "Archivo", sans-serif; font-weight: 4
   background: var(--background); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; line-height: 1.2;
   max-width: calc(100% - 28px);
 }
-.card .meta { margin: 10px 0 2px; }
-.card p { margin: 0; color: var(--text); font-size: 15px; }
+.tb { display: grid; grid-template-columns: 1.6fr 1fr .8fr; margin: 0; border: 1px solid var(--text); border-top: 0; }
+.tb > div { padding: 5px 8px 6px; border-left: 1px solid var(--text); }
+.tb > div:first-child { border-left: 0; }
+.tb dt { font-size: 11px; color: var(--muted); line-height: 1.2; }
+.tb dd { margin: 0; font-size: 13.5px; font-weight: 500; line-height: 1.3; }
+.card .sum { margin: 10px 2px 0; color: var(--text); font-size: 15px; line-height: 1.5; }
 .meta { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
 
 .project-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--text); }
-.project-list li { display: grid; grid-template-columns: 260px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.project-list li { display: grid; grid-template-columns: 1.3fr 1fr .6fr 2.2fr; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.project-list li.parts-head { padding: 6px 0; font-size: 11px; color: var(--muted); border-bottom: 1px solid var(--text); }
 .project-list strong { font-weight: 700; }
 .project-list p { margin: 0; }
 
 /* project page */
 .back { display: inline-block; margin: 30px 0 14px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
 .project-head { background: var(--tile-2); padding: 28px; }
-.project-head h1 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 6px; text-transform: uppercase; }
-.project-head p { margin: 0 0 12px; max-width: 46em; }
+.project-head h1 { font-size: clamp(30px, 5vw, 52px); margin: 0 0 18px; text-transform: uppercase; letter-spacing: -.01em; }
+.project-head .tb { border-top: 1px solid var(--text); grid-template-columns: 1fr .7fr 1.4fr 1.2fr; margin-bottom: 22px; background: var(--background); }
+.project-head .prose p { margin: 0 0 12px; max-width: 68ch; }
 .tags { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
 figure { margin: 20px 0; }
 figcaption { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 8px; }
@@ -136,6 +162,17 @@ model-viewer {
   .links a { font-size: 17px; }
   .project-grid { grid-template-columns: 1fr 1fr; }
 }
+@media (max-width: 760px) {
+  .sheet { margin: 0; border: 0; padding: 0; }
+  .sheet-inner { border: 0; }
+  .zones { display: none; }
+  .project-list li { grid-template-columns: 1fr 1fr; gap: 2px 14px; }
+  .project-list li p { grid-column: 1 / -1; }
+  .project-list li.parts-head { display: none; }
+  .project-head .tb { grid-template-columns: 1fr 1fr; }
+  .project-head .tb > div:nth-child(3) { border-left: 0; }
+  .project-head .tb > div:nth-child(n+3) { border-top: 1px solid var(--text); }
+}
 @media (max-width: 600px) {
   .tiles, .project-grid { grid-template-columns: 1fr; }
   .tile { min-height: 0; }
@@ -164,3 +201,7 @@ details.code summary { cursor: pointer; padding: 12px 16px; font-weight: 700; }
 details.code pre { margin: 0; max-height: 520px; overflow: auto; padding: 14px 16px; background: var(--background); border-top: 1px solid var(--grid-lines);
   font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 4; }
 details.code .file-link { margin: 0; padding: 10px 16px; }
+
+/* keyboard focus */
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible { outline: 2px solid var(--tile-3); outline-offset: 3px; }
+.card:focus-visible { outline-offset: 4px; }

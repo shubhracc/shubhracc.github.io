@@ -44,7 +44,8 @@ function renderHome() {
   const withCover = PROJECTS_ALL.filter((p) => p.cover);
   const rest = PROJECTS_ALL.filter((p) => !p.cover);
 
-  $("#project-grid").innerHTML = withCover.map((p) => `
+  const n = withCover.length;
+  $("#project-grid").innerHTML = withCover.map((p, i) => `
     <a class="card" href="#/${p.id}">
       <div class="cover">${p.coverModel
         ? `<model-viewer src="${p.coverModel}" poster="${p.cover}" alt="${esc(p.title)}" loading="lazy"
@@ -53,15 +54,20 @@ function renderHome() {
              ${VIEWER} ${p.recolor === false ? 'data-keep-colours' : ""}></model-viewer>`
         : `<img src="${p.cover}" alt="${esc(p.title)}" loading="lazy" />`}</div>
       <h3>${esc(p.title)}</h3>
-      <p class="meta">${metaLine(p)}</p>
-      <p>${esc(p.summary)}</p>
+      <dl class="tb">
+        <div class="tb-where"><dt>For</dt><dd>${esc(p.where || "")}</dd></div>
+        <div><dt>Date</dt><dd>${esc(p.when || "")}</dd></div>
+        <div><dt>Sheet</dt><dd>${i + 1} of ${n}</dd></div>
+      </dl>
+      <p class="sum">${esc(p.summary)}</p>
     </a>`).join("");
 
-  $("#project-list").innerHTML = rest.map((p) => `
+  $("#project-list").innerHTML = rest.length ? `<li class="parts-head" aria-hidden="true"><span>Project</span><span>For</span><span>Date</span><span>What it was</span></li>` +
+    rest.map((p) => `
     <li>
-      <div><strong>${esc(p.title)}</strong><p class="meta">${metaLine(p)}</p></div>
+      <strong>${esc(p.title)}</strong><span>${esc(p.where || "")}</span><span>${esc(p.when || "")}</span>
       <p>${esc(p.summary)}</p>
-    </li>`).join("");
+    </li>`).join("") : "";
 }
 
 /* ---------- one project ---------- */
@@ -104,6 +110,16 @@ function mediaBlock(m) {
   return "";
 }
 
+function contents(p) {
+  const c = {};
+  for (const m of p.media || []) {
+    const k = m.type === "drawing" ? "drawing sheet" : m.type === "model" ? "3D model" : m.type === "code" ? "code file" : m.type === "pdf" ? "PDF" : m.type;
+    c[k] = (c[k] || 0) + (m.type === "drawing" ? (m.pages || []).length : 1);
+  }
+  const out = Object.entries(c).map(([k, n]) => `${n} ${k}${n > 1 && !/s$/.test(k) ? "s" : ""}`);
+  return esc(out.join(", ") || "Text");
+}
+
 function renderProject(p) {
   const body = (p.body || [p.summary]).map((t) => `<p>${esc(t)}</p>`).join("");
   const media = (p.media || []).map(mediaBlock).join("");
@@ -111,9 +127,13 @@ function renderProject(p) {
     <a class="back" href="#/">← All projects</a>
     <div class="project-head">
       <h1>${esc(p.title)}</h1>
-      <p class="meta">${metaLine(p)}</p>
-      ${body}
-      <p class="tags">${(p.tags || []).map(esc).join(" / ")}</p>
+      <dl class="tb tb-wide">
+        <div><dt>For</dt><dd>${esc(p.where || "")}</dd></div>
+        <div><dt>Date</dt><dd>${esc(p.when || "")}</dd></div>
+        <div class="tb-where"><dt>Tools</dt><dd>${(p.tags || []).map(esc).join(", ")}</dd></div>
+        <div><dt>On this page</dt><dd>${contents(p)}</dd></div>
+      </dl>
+      <div class="prose">${body}</div>
     </div>
     ${media}`;
 }
@@ -224,6 +244,19 @@ syncThemeButton();
     if (!reduceMotion) requestAnimationFrame(frame);
   })();
 })();
+
+/* ---------- drawing-sheet border: zone numbers across, letters down ---------- */
+function drawZones() {
+  const sheet = $("#sheet"), z = sheet && sheet.querySelector(".zones");
+  if (!z) return;
+  const w = sheet.clientWidth, h = sheet.clientHeight;
+  const cols = Math.max(2, Math.round(w / 280)), rows = Math.max(2, Math.round(h / 420));
+  const nums = Array.from({ length: cols }, (_, i) => cols - i);              // right to left, like the drawings
+  const lets = Array.from({ length: rows }, (_, i) => String.fromCharCode(65 + rows - 1 - i)); // A at the bottom
+  const strip = (cls, items) => `<div class="${cls}">${items.map((t) => `<span>${t}</span>`).join("")}</div>`;
+  z.innerHTML = strip("z-top", nums) + strip("z-bottom", nums) + strip("z-left", lets) + strip("z-right", lets);
+}
+new ResizeObserver(drawZones).observe(document.getElementById("sheet"));
 
 renderText();
 renderHome();
