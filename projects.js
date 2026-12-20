@@ -62,7 +62,7 @@ window.PROJECTS = [
       {
         "type": "image",
         "src": "assets/files/drone-frame/photo2cad-pipeline.webp",
-        "caption": "photo2cad.py on one photo: checkerboard corners found, photo flattened to scale, parts separated and traced to DXF"
+        "caption": "photo2cad.py on one photo of the bottom plate: checkerboard corners found, photo flattened to scale, plate separated and traced to DXF"
       },
       {
         "type": "code",
