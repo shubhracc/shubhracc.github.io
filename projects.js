@@ -24,11 +24,86 @@
     { "type": "image",   "src": "...", "caption": "..." }
     { "type": "drawing", "pages": ["...-1.png"], "pdf": "....pdf", "caption": "..." }
     { "type": "pdf",     "src": "....pdf", "caption": "..." }   shown in a viewer
-    { "type": "video",   "src": "....mp4", "caption": "..." }
+    { "type": "video",   "src": "....mp4", "caption": "...", "loop": true }   loop: plays silently on repeat, no controls
     { "type": "file",    "src": "....zip", "caption": "..." }   download link
     { "type": "code",    "src": "....py",  "caption": "..." }   coloured code viewer
 */
 window.PROJECTS = [
+  {
+    "id": "drone-frame",
+    "title": "Drone frame vibration study",
+    "when": "December 2026",
+    "where": "Personal project",
+    "tags": [
+      "Python",
+      "OpenCV",
+      "Onshape",
+      "Ansys Mechanical",
+      "Matplotlib"
+    ],
+    "summary": "I traced my 5 inch FPV drone frame into CAD from phone photos with a Python photo-to-CAD script, then used an Ansys modal analysis and motor bench data to check whether hovering shakes the frame at one of its natural frequencies.",
+    "body": [
+      "I'm building a 5 inch FPV quad on a Mark4-style carbon frame. Before flying it I wanted to know if the motors would shake the frame at one of its natural frequencies, because that vibration ends up in the flight controller's gyro, where it makes motors run hot and the quad twitch.",
+      "There was no CAD for the frame, so I built it from photos with photo2cad.py, a Python script made for this project. You lay the flat carbon parts on white paper next to a printed checkerboard and take one photo from above. The script finds the board’s corners, flattens the photo to true scale, corrects for the parts’ thickness, traces every outline and hole, and rebuilds each part as a clean STEP solid from lines and arcs. The 30.5 mm flight controller holes came out between 30.3 and 30.7 mm, and I checked the arms with calipers.",
+      "I put the parts together in Onshape and ran a free-free modal analysis in Ansys Mechanical: carbon fibre plates and arms, aluminium standoffs, bonded joints, and point masses for the four motors (34 g each), the battery (180 g) and the flight controller stack (20 g). Each step of added mass pulled the modes down a lot. The first mode, the arms flapping, went from 177 Hz on the bare frame to 74 Hz fully loaded.",
+      "To see which modes matter, I took bench data for the same motor (Emax RS2205 2300KV, from Mini Quad Test Bench) and drew a Campbell diagram. A spinning prop shakes the frame once per turn, and three times per turn as each blade of a tri-blade passes. My estimate puts hover between 12,200 and 13,400 RPM, which sits between mode 10 (171 Hz) and mode 11 (277 Hz), about 19% clear of each. The lower modes are only crossed on the way up to hover.",
+      "Mode 11 moves the middle of the bottom plate, right where the flight controller sits, so the plan is a stiff frame with the flight controller on rubber grommets, plus Betaflight's RPM filter for what is left. The model glues every joint, so the real frame should be a little softer than this, and the hover range rests on an estimated weight. After the first flight I'll compare these predictions with the gyro noise in a blackbox log."
+    ],
+    "cover": "assets/img/drone-frame.webp",
+    "tint": "#e6d3d9",
+    "coverOrbit": "35deg 62deg",
+    "media": [
+      {
+        "type": "model",
+        "src": "assets/models/drone-frame.glb",
+        "orbit": "35deg 62deg auto",
+        "caption": "The frame rebuilt from photos: 12 carbon parts and 4 standoffs. Parts are traced; their placement is by eye"
+      },
+      {
+        "type": "image",
+        "src": "assets/files/drone-frame/photo2cad-pipeline.webp",
+        "caption": "photo2cad.py on one photo: checkerboard corners found, photo flattened to scale, parts separated and traced to DXF"
+      },
+      {
+        "type": "code",
+        "src": "assets/files/drone-frame/photo2cad.py",
+        "caption": "photo2cad.py: photo of flat parts to DXF, STL and STEP"
+      },
+      {
+        "type": "image",
+        "src": "assets/files/drone-frame/mode_shift.webp",
+        "caption": "Natural frequencies of the bare frame, with motors, and with battery and stack. Open circles are approximate"
+      },
+      {
+        "type": "video",
+        "src": "assets/files/drone-frame/mode7.mp4",
+        "loop": true,
+        "caption": "Mode 7, 74 Hz: the arms flap while the middle stays still. It sits below idle, so flying never excites it"
+      },
+      {
+        "type": "video",
+        "src": "assets/files/drone-frame/mode8.mp4",
+        "loop": true,
+        "caption": "Mode 8, 137 Hz: arms flapping with some top plate movement, crossed on the way up to hover"
+      },
+      {
+        "type": "video",
+        "src": "assets/files/drone-frame/mode11.mp4",
+        "loop": true,
+        "caption": "Mode 11, 277 Hz: the plates move apart and together, most of all under the flight controller. First mode above hover"
+      },
+      {
+        "type": "image",
+        "src": "assets/files/drone-frame/campbell_diagram.webp",
+        "caption": "Campbell diagram: motor speed against frame modes. Circles are where the motors can excite a mode; hover lands between modes 10 and 11"
+      },
+      {
+        "type": "file",
+        "src": "assets/files/drone-frame/drone-frame-step.zip",
+        "caption": "Download the STEP files (each part and the assembly)"
+      }
+    ]
+  },
   {
     "id": "line-robot",
     "title": "Line drawing robot",
