@@ -130,7 +130,9 @@ function mediaBlock(m) {
   if (m.type === "pdf") return `<figure><object class="pdf" data="${esc(m.src)}#view=FitH" type="application/pdf"><a href="${esc(m.src)}" target="_blank" rel="noopener">Open the PDF</a></object>
       <figcaption>${esc(m.caption || "PDF")}. <a href="${esc(m.src)}" target="_blank" rel="noopener">Open it in a new tab</a></figcaption></figure>`;
   if (m.type === "file") return `<p class="file"><a href="${esc(m.src)}" target="_blank" rel="noopener">${esc(m.caption || m.src.split("/").pop())}</a></p>`;
-  if (m.type === "video") return `<figure><video class="photo" src="${esc(m.src)}" controls playsinline preload="metadata"></video>${cap}</figure>`;
+  if (m.type === "video") return m.loop
+    ? `<figure><video class="photo" src="${esc(m.src)}" autoplay loop muted playsinline preload="auto"></video>${cap}</figure>`
+    : `<figure><video class="photo" src="${esc(m.src)}" controls playsinline preload="metadata"></video>${cap}</figure>`;
   return "";
 }
 // photos that follow each other sit side by side
@@ -160,6 +162,8 @@ function renderProject(p) {
     </div>
     ${next && next !== p ? `<a class="next" href="${link(next.id)}" style="${roomStyle(next, featured.indexOf(next))}"><div class="next-in">
       <div><span>Next project</span><b>${esc(next.title)}</b></div><img src="${esc(pic(next))}" alt="" loading="lazy" /></div></a>` : ""}`;
+  // looping videos: start them explicitly, since autoplay can be skipped on inserted HTML
+  document.querySelectorAll("#project video[loop]").forEach((v) => { v.muted = true; v.play().catch(() => {}); });
 }
 
 /* ---------- routing ----------
