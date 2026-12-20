@@ -76,19 +76,19 @@ window.PROJECTS = [
       },
       {
         "type": "video",
-        "src": "assets/files/drone-frame/mode7.mp4",
+        "src": "assets/files/drone-frame/mode7-hd.mp4",
         "loop": true,
         "caption": "Mode 7, 74 Hz: the arms flap while the middle stays still. It sits below idle, so flying never excites it"
       },
       {
         "type": "video",
-        "src": "assets/files/drone-frame/mode8.mp4",
+        "src": "assets/files/drone-frame/mode8-hd.mp4",
         "loop": true,
         "caption": "Mode 8, 137 Hz: arms flapping with some top plate movement, crossed on the way up to hover"
       },
       {
         "type": "video",
-        "src": "assets/files/drone-frame/mode11.mp4",
+        "src": "assets/files/drone-frame/mode11-hd.mp4",
         "loop": true,
         "caption": "Mode 11, 277 Hz: the plates move apart and together, most of all under the flight controller. First mode above hover"
       },
