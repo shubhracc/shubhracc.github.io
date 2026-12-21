@@ -54,6 +54,21 @@ window.PROJECTS = [
     "coverOrbit": "35deg 62deg",
     "media": [
       {
+        "type": "image",
+        "src": "assets/img/build/drone-parts.webp",
+        "caption": "1. The bare carbon parts on a checkerboard, ready to be photographed and traced into CAD"
+      },
+      {
+        "type": "image",
+        "src": "assets/img/build/drone-frame-assembled.webp",
+        "caption": "2. The frame bolted together on my desk"
+      },
+      {
+        "type": "image",
+        "src": "assets/img/build/drone-built.webp",
+        "caption": "3. Built up: motors, a SpeedyBee F405 stack, receiver and camera, with the motor wires run down the arms"
+      },
+      {
         "type": "model",
         "src": "assets/models/drone-frame.glb",
         "orbit": "35deg 62deg auto",
@@ -282,6 +297,22 @@ window.PROJECTS = [
     "tint": "#cfe0d8",
     "recolor": false,
     "media": [
+      {
+        "type": "image",
+        "src": "assets/img/build/backup-sensor-built.webp",
+        "wide": true,
+        "caption": "The real boards on my bench: the sensor board with all three SR04M modules plugged in, linked by Ethernet cable to the display board with the ESP32 and round screen"
+      },
+      {
+        "type": "image",
+        "src": "assets/img/build/backup-sensor-diodes.webp",
+        "caption": "Close-up: one of the 1N4148 diodes that share the echo line, next to the 10k pull-down"
+      },
+      {
+        "type": "image",
+        "src": "assets/img/build/backup-sensor-display.webp",
+        "caption": "Close-up: the display board, with the ESP32 and the 7-pin JST harness to the screen"
+      },
       {
         "type": "model",
         "src": "assets/models/backup-sensor-rear.glb",

@@ -138,8 +138,9 @@ function mediaBlock(m) {
 // photos that follow each other sit side by side
 function mediaRuns(list) {
   const out = []; let run = [];
-  const flush = () => { if (run.length) out.push(run.length > 1 ? `<div class="photos">${run.map(mediaBlock).join("")}</div>` : mediaBlock(run[0])); run = []; };
-  for (const m of list) { if (m.type === "image") run.push(m); else { flush(); out.push(mediaBlock(m)); } }
+  const flush = () => { if (run.length) out.push(run.length > 1 ? `<div class="photos${run.length === 3 ? " trio" : ""}">${run.map(mediaBlock).join("")}</div>` : mediaBlock(run[0])); run = []; };
+  // "wide": true keeps a photo on its own row, full width, uncropped
+  for (const m of list) { if (m.type === "image" && !m.wide) run.push(m); else { flush(); out.push(mediaBlock(m)); } }
   flush();
   return out.join("");
 }
