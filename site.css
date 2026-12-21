@@ -179,6 +179,8 @@ p { margin: 0 0 1em; }
 img.photo[data-zoom] { cursor: zoom-in; }
 .photos .photo { aspect-ratio: 5 / 4; object-fit: cover; }
 .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; align-items: start; }
+.photos.trio { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.photos.trio .photo { aspect-ratio: 1; }
 .sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 18px; }
 .sheets button { padding: 0; border: 0; background: #fff; cursor: zoom-in; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 14px 30px -18px rgba(0, 0, 0, .35); }
 .sheets img { width: 100%; }
