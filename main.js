@@ -8,6 +8,8 @@ const $ = (s) => document.querySelector(s);
 const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 // keep "co-op" on one line
 const nw = (html) => html.replace(/\b(co-op|\d+[–-]\d+%?)/gi, '<span class="nw">$1</span>');
+// only web, email and phone addresses (or files on this site) may become links
+const safeUrl = (u) => { try { return /^(https?|mailto|tel):$/.test(new URL(u, location.href).protocol) ? u : "#"; } catch (e) { return "#"; } };
 const paras = (v) => (Array.isArray(v) ? v : [v || ""]).filter((x) => String(x).trim()).map((x) => `<p>${nw(esc(x))}</p>`).join("");
 
 // Each project's section is tinted with its "tint" colour from projects.js (the
@@ -52,7 +54,7 @@ document.querySelectorAll("[data-t]").forEach((el) => { if (T[el.dataset.t]) el.
 document.querySelectorAll("[data-p]").forEach((el) => { el.innerHTML = paras(T[el.dataset.p]); });
 const hrefs = { email: T.email && "mailto:" + T.email, linkedin: T.linkedin, resume: T.resume };
 document.querySelectorAll("[data-link]").forEach((el) => {
-  if (hrefs[el.dataset.link]) el.href = hrefs[el.dataset.link];
+  if (hrefs[el.dataset.link]) el.href = safeUrl(hrefs[el.dataset.link]);
   if (el.dataset.show === "email" && T.email) el.textContent = T.email;
 });
 // tools read best one group per line
@@ -121,15 +123,15 @@ function mediaBlock(m) {
   if (m.type === "image") return `<figure><img class="photo" src="${esc(m.src)}" alt="${esc(m.caption || "")}" loading="lazy" data-zoom="${esc(m.src)}" />${cap}</figure>`;
   if (m.type === "drawing") return `<figure><div class="sheets">${(m.pages || []).map((s, i) =>
       `<button type="button" data-zoom="${esc(s)}" aria-label="Sheet ${i + 1}, open full size"><img src="${esc(s)}" alt="Sheet ${i + 1}" loading="lazy" /></button>`).join("")}</div>
-      <figcaption>${esc(m.caption || "Drawing")}. Click a sheet to see it full size.${m.pdf ? ` <a href="${esc(m.pdf)}" target="_blank" rel="noopener">Open the PDF</a>` : ""}</figcaption></figure>`;
+      <figcaption>${esc(m.caption || "Drawing")}. Click a sheet to see it full size.${m.pdf ? ` <a href="${esc(safeUrl(m.pdf))}" target="_blank" rel="noopener">Open the PDF</a>` : ""}</figcaption></figure>`;
   if (m.type === "code") {
     const name = m.src.split("/").pop();
     const lang = LANG[langOf(m.src)];
     return `<details class="code" data-src="${esc(m.src)}"><summary><span class="what">${esc(m.caption || name)}<span class="meta">${esc(name)}${lang ? ", " + lang.name : ""}</span></span><span class="toggle"></span></summary><pre><code>Loading…</code></pre></details>`;
   }
-  if (m.type === "pdf") return `<figure><object class="pdf" data="${esc(m.src)}#view=FitH" type="application/pdf"><a href="${esc(m.src)}" target="_blank" rel="noopener">Open the PDF</a></object>
-      <figcaption>${esc(m.caption || "PDF")}. <a href="${esc(m.src)}" target="_blank" rel="noopener">Open it in a new tab</a></figcaption></figure>`;
-  if (m.type === "file") return `<p class="file"><a href="${esc(m.src)}" target="_blank" rel="noopener">${esc(m.caption || m.src.split("/").pop())}</a></p>`;
+  if (m.type === "pdf") return `<figure><object class="pdf" data="${esc(safeUrl(m.src))}#view=FitH" type="application/pdf"><a href="${esc(safeUrl(m.src))}" target="_blank" rel="noopener">Open the PDF</a></object>
+      <figcaption>${esc(m.caption || "PDF")}. <a href="${esc(safeUrl(m.src))}" target="_blank" rel="noopener">Open it in a new tab</a></figcaption></figure>`;
+  if (m.type === "file") return `<p class="file"><a href="${esc(safeUrl(m.src))}" target="_blank" rel="noopener">${esc(m.caption || m.src.split("/").pop())}</a></p>`;
   if (m.type === "video") return m.loop
     ? `<figure><video class="photo" src="${esc(m.src)}" autoplay loop muted playsinline preload="auto"></video>${cap}</figure>`
     : `<figure><video class="photo" src="${esc(m.src)}" controls playsinline preload="metadata"></video>${cap}</figure>`;
@@ -151,7 +153,7 @@ function renderProject(p) {
   $("#project").innerHTML = `
     <header class="p-head" style="${roomStyle(p, Math.max(i, 0))}">
       <nav class="nav" aria-label="Main"><a class="home" href="#/">Shubhra Chowdhury</a>
-        <div class="links"><a href="#/projects">Projects</a><a href="#/about">About</a><a href="${esc(T.resume || "")}" target="_blank" rel="noopener">Resume</a><a href="#/contact">Contact</a><button class="mode" type="button" aria-label="Switch light or dark">Dark</button></div></nav>
+        <div class="links"><a href="#/projects">Projects</a><a href="#/about">About</a><a href="${esc(safeUrl(T.resume || ""))}" target="_blank" rel="noopener">Resume</a><a href="#/contact">Contact</a><button class="mode" type="button" aria-label="Switch light or dark">Dark</button></div></nav>
       <div class="p-top">
         <div><a class="back" href="#/projects">All projects</a><h1>${esc(p.title)}</h1><dl class="p-facts">${facts}</dl></div>
         ${p.cover ? `<div class="p-pic"><img src="${esc(pic(p))}" alt="" /></div>` : ""}
@@ -172,7 +174,9 @@ function renderProject(p) {
    #about) scroll the home page; anything else is the top of the home page. */
 const SECTIONS = { "": "top", top: "top", projects: "projects", about: "about", contact: "contact" };
 function route() {
-  const id = decodeURIComponent(location.hash.replace(/^#\/?/, "")), p = P.find((x) => x.id === id);
+  let id = location.hash.replace(/^#\/?/, "");
+  try { id = decodeURIComponent(id); } catch (e) { id = ""; }  // a mangled link opens the home page
+  const p = P.find((x) => x.id === id);
   $("#top").hidden = !!p; $("#home").hidden = !!p; $("#project").hidden = !p;
   if (p) { renderProject(p); sync(); document.title = `${p.title}, Shubhra Chowdhury`; window.scrollTo(0, 0); return; }
   document.title = "Shubhra Chowdhury";

@@ -21,7 +21,8 @@ def run(*args, env=None):
 
 def load_projects():
     txt = open(PROJECTS, encoding="utf-8").read()
-    head, _, body = txt.rpartition("window.PROJECTS =")
+    at = [m.start() for m in re.finditer(r"^window\.PROJECTS =", txt, re.M)][-1]
+    head, body = txt[:at], txt[at + len("window.PROJECTS ="):]
     body = body.strip()
     if body.endswith(";"): body = body[:-1]
     return head, json.loads(body)
@@ -107,6 +108,9 @@ def process_uploads():
         if os.path.isdir(fdir):
             dest = os.path.join(ROOT, "assets/files", pid); os.makedirs(dest, exist_ok=True)
             for fn in sorted(os.listdir(fdir)):
+                # web page types would run code on the site; links could point outside the upload
+                if re.search(r"\.(x?html?|xht|shtml|svgz?|xml|xsl|xslt|mht|mhtml)$", fn.strip(), re.I) or os.path.islink(os.path.join(fdir, fn)):
+                    print("skipped", repr(fn)); continue
                 shutil.move(os.path.join(fdir, fn), os.path.join(dest, fn))
                 media.append({"type": kind_of(fn), "src": f"assets/files/{pid}/{fn}", "caption": captions.get(fn, "")})
 

@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://shubhracc.goatcounter.com; object-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'self'; script-src 'self'; connect-src 'self' data: blob: https://api.github.com https://shubhracc.goatcounter.com" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Admin · Shubhra Chowdhury</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet" />
-  <script src="colors.js?v=202612221630"></script>
-  <link rel="stylesheet" href="styles.css?v=202612221630" />
-  <link rel="stylesheet" href="admin.css?v=202612221630" />
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+  <script src="colors.js?v=202612222025"></script>
+  <link rel="stylesheet" href="styles.css?v=202612222025" />
+  <link rel="stylesheet" href="admin.css?v=202612222025" />
+  <script type="module" src="assets/vendor/model-viewer-4.0.0.min.js"></script>
 </head>
 <body>
   <header class="top">
@@ -28,7 +29,7 @@
     <!-- locked -->
     <section id="locked" class="panel">
       <h1>Unlock</h1>
-      <p>Paste your GitHub key. It only stays in this browser, and it only works if it belongs to the site's owner.</p>
+      <p>Paste your GitHub key. It's kept only until you close this tab, and it only works if it belongs to the site's owner.</p>
       <form id="unlock-form" class="row">
         <input id="token" type="password" autocomplete="off" placeholder="github_pat_..." required />
         <button class="btn" type="submit">Unlock</button>
@@ -170,11 +171,11 @@
     </section>
   </main>
 
-  <script src="projects.js?v=202612221630"></script>
-  <script src="projects-added.js?v=202612221630"></script>
-  <script src="cad.js?v=202612221630"></script>
-  <script src="admin.js?v=202612221630"></script>
-  <script src="admin-edit.js?v=202612221630"></script>
-  <script src="admin-stats.js?v=202612221630"></script>
+  <script src="projects.js?v=202612222025"></script>
+  <script src="projects-added.js?v=202612222025"></script>
+  <script src="cad.js?v=202612222025"></script>
+  <script src="admin.js?v=202612222025"></script>
+  <script src="admin-edit.js?v=202612222025"></script>
+  <script src="admin-stats.js?v=202612222025"></script>
 </body>
 </html>

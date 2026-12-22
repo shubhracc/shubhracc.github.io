@@ -6,14 +6,14 @@
   turn counting off.
 
   Your own visits aren't counted: any browser where you've unlocked
-  admin.html (or that has GoatCounter's own "skipgc" flag) is skipped.
+  admin.html is skipped (that sets GoatCounter's own "skipgc" flag).
 */
 const GOATCOUNTER_CODE = "shubhracc";
 
 (function () {
   if (!GOATCOUNTER_CODE) return;
   try {
-    if (localStorage.getItem("gh_admin_token") || localStorage.getItem("skipgc") === "t") return;
+    if (localStorage.getItem("skipgc") === "t") return;
   } catch (e) {}
   // Pages here are hash routes (#/about, #/hf-printhead), so count those
   // ourselves instead of letting the script count only "/".

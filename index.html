@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- only these places may run scripts or receive data; add a host here if you add an outside service -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://shubhracc.goatcounter.com; object-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' data: blob: https://shubhracc.goatcounter.com" />
   <title>Shubhra Chowdhury</title>
   <meta name="description" content="Shubhra Chowdhury, mechanical engineering student at McMaster. Things I've designed and built." />
   <meta property="og:title" content="Shubhra Chowdhury" />
@@ -17,10 +19,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet" />
-  <script src="colors.js?v=202612221630"></script>
-  <script src="content.js?v=202612221630"></script>
-  <script src="analytics.js?v=202612221630"></script>
-  <link rel="stylesheet" href="site.css?v=202612221630" />
+  <script src="colors.js?v=202612222025"></script>
+  <script src="content.js?v=202612222025"></script>
+  <script src="analytics.js?v=202612222025"></script>
+  <link rel="stylesheet" href="site.css?v=202612222025" />
 </head>
 <body>
   <header class="hero" id="top">
@@ -107,9 +109,9 @@
 
   <div id="lightbox" hidden><img alt="" /><button type="button" class="close" aria-label="Close">Close</button></div>
 
-  <script src="projects.js?v=202612221630"></script>
-  <script src="cad.js?v=202612221630"></script>
-  <script src="main.js?v=202612221630"></script>
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+  <script src="projects.js?v=202612222025"></script>
+  <script src="cad.js?v=202612222025"></script>
+  <script src="main.js?v=202612222025"></script>
+  <script type="module" src="assets/vendor/model-viewer-4.0.0.min.js"></script>
 </body>
 </html>
