@@ -11,7 +11,10 @@ const joinParas = (a) => (Array.isArray(a) ? a : [a || ""]).join("\n\n");
 
 /* ---------- read and write the data files ---------- */
 function splitJs(text, name) {
-  const i = text.lastIndexOf(`window.${name} =`);
+  // the assignment at the start of a line, not the same words inside your text
+  const at = [...text.matchAll(new RegExp(`^window\\.${name} =`, "gm"))].pop();
+  if (!at) throw new Error(`window.${name} is missing`);
+  const i = at.index;
   const body = text.slice(i + `window.${name} =`.length).trim().replace(/;\s*$/, "");
   return { head: text.slice(0, i), data: JSON.parse(body) };
 }
@@ -68,7 +71,9 @@ const kindOf = (n) => {
   if (["py", "fs", "js", "c", "cpp", "h", "ino", "m", "txt", "csv"].includes(e)) return "code";
   return "file";
 };
-window.adminFiles = { safeName, kindOf };
+// file types a browser runs as a page on this site
+const isPage = (n) => /\.(x?html?|xht|shtml|svgz?|xml|xsl|xslt|mht|mhtml)$/i.test(n.trim());
+window.adminFiles = { safeName, kindOf, isPage };
 
 /* ---------- Edit tab ---------- */
 const root = () => $("#edit-root");
@@ -225,12 +230,14 @@ document.addEventListener("change", (e) => {
   if (el.id === "proj-pick") { sel = +el.value; renderProject(); return; }
   if (el.id === "cover-file" && el.files[0]) {
     const p = repo.projects[sel], f = el.files[0];
+    if (isPage(f.name)) { status("Use a PNG, JPG or WebP picture."); el.value = ""; return; }
     const path = `assets/files/${p.id}/cover-${Date.now().toString(36)}-${safeName(f.name)}`;
     pending = pending.filter((x) => x.role !== "cover-" + sel);
     pending.push({ path, file: f, role: "cover-" + sel });
     p.cover = path; delete p.coverModel; markDirty();
   }
   if (el.id === "resume-file" && el.files[0]) {
+    if (!/\.pdf$/i.test(el.files[0].name)) { status("The resume has to be a PDF."); el.value = ""; return; }
     const f = el.files[0], path = `assets/docs/${safeName(f.name)}`;
     pending = pending.filter((x) => x.role !== "resume");
     pending.push({ path, file: f, role: "resume" });

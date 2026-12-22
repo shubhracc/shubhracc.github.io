@@ -1,6 +1,8 @@
 // Admin page: upload CAD and change colours. Everything goes through the GitHub
 // API with your own key, so only the repo owner can change anything.
 {
+// Never run inside another site's frame.
+if (window.top !== window.self) { document.documentElement.textContent = ""; throw new Error("admin page can't be framed"); }
 const OWNER = "shubhracc";
 const REPO = "shubhracc.github.io";
 const BRANCH = "main";
@@ -9,7 +11,8 @@ const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
 const $ = (s) => document.querySelector(s);
 const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let token = "";
-try { token = localStorage.getItem("gh_admin_token") || ""; } catch (e) {}
+// The key lives in this tab only (sessionStorage), so other pages and tabs on the site can't read it.
+try { localStorage.removeItem("gh_admin_token"); token = sessionStorage.getItem("gh_admin_token") || ""; } catch (e) {}
 
 async function gh(path, opts = {}) {
   const res = await fetch(path.startsWith("http") ? path : API + path, {
@@ -44,17 +47,17 @@ async function unlock() {
     if (me.login.toLowerCase() !== OWNER.toLowerCase()) throw new Error(`this key belongs to ${me.login}, not ${OWNER}`);
     const repo = await gh("");
     if (!repo.permissions || !repo.permissions.push) throw new Error("this key can't write to the repo");
-    try { localStorage.setItem("gh_admin_token", token); } catch (e) {}
+    try { sessionStorage.setItem("gh_admin_token", token); localStorage.setItem("skipgc", "t"); } catch (e) {}
     $("#locked").hidden = true; $("#unlocked").hidden = false; $("#lock-btn").hidden = false;
     loadColours();
     document.dispatchEvent(new CustomEvent("admin-unlocked"));
   } catch (e) {
     $("#unlock-msg").textContent = "Couldn't unlock: " + e.message;
-    token = ""; try { localStorage.removeItem("gh_admin_token"); } catch (e2) {}
+    token = ""; try { sessionStorage.removeItem("gh_admin_token"); } catch (e2) {}
   }
 }
 $("#unlock-form").addEventListener("submit", (e) => { e.preventDefault(); token = $("#token").value.trim(); unlock(); });
-$("#lock-btn").addEventListener("click", () => { try { localStorage.removeItem("gh_admin_token"); } catch (e) {} location.reload(); });
+$("#lock-btn").addEventListener("click", () => { try { sessionStorage.removeItem("gh_admin_token"); localStorage.removeItem("gc_api_key"); } catch (e) {} location.reload(); });
 if (token) unlock();
 
 /* ---------- tabs ---------- */
@@ -121,6 +124,8 @@ $("#upload-form").addEventListener("submit", async (e) => {
   if (addTo && !step && !extras.length) { alertBox("Pick at least one file to add."); return; }
   const big = [...extras, step].filter(Boolean).find((f) => f.size > 90 * 1048576);
   if (big) { alertBox(`${big.name} is over 90 MB, which GitHub won't take. Make it smaller first.`); return; }
+  const page = extras.find((f) => window.adminFiles.isPage(f.name));
+  if (page) { alertBox(`${page.name} is a web page type that can run code on your site. Zip it, or save it as a PDF or PNG, and upload that.`); return; }
   const btn = $("#upload-btn"); btn.disabled = true;
   const box = $("#upload-status"); box.hidden = false; box.textContent = "Uploading…";
   const caps = [...document.querySelectorAll("#f-extra-list [data-cap]")].map((i) => i.value.trim());

@@ -37,6 +37,7 @@ GitHub Pages: push to a public repo, then Settings → Pages → Deploy from bra
 
 ## Admin page (private)
 `admin.html` is not linked anywhere. Open `https://shubhracc.github.io/admin.html`, paste a fine-grained GitHub key for this repo (Contents and Actions: read and write) and it unlocks only for the `shubhracc` account.
+The key is kept only in that tab, so you paste it again each time you open the page in a new one.
 - **Upload CAD:** pick a STEP file and fill in the details. It's committed to `uploads/`, and the GitHub Action (`.github/workflows/cad.yml`) converts it, ray-traces a card picture, adds it to `projects-added.js`, and deletes the upload.
 - **Colours:** colour pickers for everything in `colors.js`, previewed live. Saving commits `colors.js`; if CAD colours changed, the Action re-renders the card pictures.
 
@@ -54,4 +55,9 @@ Script and style links carry `?v=<timestamp>` so browsers pick up new versions. 
 
 - **Edit text** tab: every word on the home and About pages (stored in `content.js`), plus each project's title, text, tags, card picture, captions and order (`projects.js`). Nothing is saved until you press Save.
 - **New project / files** tab: start a project or add to one. Text, PDFs, pictures, videos and other files go up straight away; a STEP file goes through the GitHub Action (convert + ray-trace) with any other files riding along.
-- Uploaded files land in `assets/files/<project>/` and are public.
+- Uploaded files land in `assets/files/<project>/` and are public. Web page types (.html, .svg and similar) are refused because they can run code on the site: zip them first.
+
+## Security
+
+- `index.html` and `admin.html` each start with a Content-Security-Policy tag: the list of places allowed to run scripts or receive data. If you add an outside service, add its address there or the browser will block it.
+- The 3D viewer (model-viewer 4.0.0) is served from `assets/vendor/`, not a CDN. To update it, copy `dist/model-viewer.min.js` from the npm package and change the file name in both pages.
