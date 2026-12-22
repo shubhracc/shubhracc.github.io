@@ -41,13 +41,14 @@ window.PROJECTS = [
       "Ansys Mechanical",
       "Matplotlib"
     ],
-    "summary": "I traced my 5 inch FPV drone frame into CAD from phone photos with a Python photo-to-CAD script I wrote, then used an Ansys modal analysis and motor bench data to check whether hovering shakes the frame at one of its natural frequencies.",
+    "summary": "I traced my 5 inch FPV drone frame into CAD from phone photos with a Python photo-to-CAD script I wrote, predicted its vibration modes in Ansys, then checked the predictions against gyro data from the maiden flight.",
     "body": [
       "I'm building a 5 inch FPV quad on a Mark4-style carbon frame. Before flying it I wanted to know if the motors would shake the frame at one of its natural frequencies, because that vibration ends up in the flight controller's gyro, where it makes motors run hot and the quad twitch.",
       "There was no CAD for the frame, so I built it from photos with photo2cad.py, a Python script I wrote for this project. You lay the flat carbon parts on white paper next to a printed checkerboard and take one photo from above. The script finds the board’s corners, flattens the photo to true scale, corrects for the parts’ thickness, traces every outline and hole, and rebuilds each part as a clean STEP solid from lines and arcs. The 30.5 mm flight controller holes came out between 30.3 and 30.7 mm, and I checked the arms with calipers.",
       "I put the parts together in Onshape and ran a free-free modal analysis in Ansys Mechanical: carbon fibre plates and arms, aluminium standoffs, bonded joints, and point masses for the four motors (34 g each), the battery (180 g) and the flight controller stack (20 g). Each step of added mass pulled the modes down a lot. The first mode, the arms flapping, went from 177 Hz on the bare frame to 74 Hz fully loaded.",
-      "To see which modes matter, I took bench data for the same motor (Emax RS2205 2300KV, from Mini Quad Test Bench) and drew a Campbell diagram. A spinning prop shakes the frame once per turn, and three times per turn as each blade of a tri-blade passes. My estimate puts hover between 12,200 and 13,400 RPM, which sits between mode 10 (171 Hz) and mode 11 (277 Hz), about 19% clear of each. The lower modes are only crossed on the way up to hover.",
-      "Mode 11 moves the middle of the bottom plate, right where the flight controller sits, so the plan is a stiff frame with the flight controller on rubber grommets, plus Betaflight's RPM filter for what is left. The model glues every joint, so the real frame should be a little softer than this, and the hover range rests on an estimated weight. After the first flight I'll compare these predictions with the gyro noise in a blackbox log."
+      "To see which modes matter, I took bench data for the same motor (Emax RS2205 2300KV, from Mini Quad Test Bench) and drew a Campbell diagram. A spinning prop shakes the frame once per turn, and three times per turn as each blade of a tri-blade passes. Before the first flight I guessed the weight at 750 to 900 g, which put hover safely between mode 10 (171 Hz) and mode 11 (277 Hz).",
+      "Then I flew it and logged the gyro at 1.6 kHz with Betaflight's blackbox. I wrote a decoder for the raw log files and mapped the gyro noise against throttle. The loudest noise is a line that climbs with motor speed, from 139 Hz at 19% output to 184 Hz at 35%. That is the props' once-per-turn shake. In normal flight it sat near 144 Hz (about 8,600 RPM), well below my guess.",
+      "The reason was the weight. The quad weighs 481 g, not 750 to 900 g, and at that weight the bench data puts hover at 9,300 to 10,500 RPM. So hover sits right on modes 8 to 10 (137 to 171 Hz) instead of in the gap above them. The frame model held up; the input I guessed did not. Betaflight's filters already cut the peak by 13 dB. The next step is to turn on bidirectional DShot so the RPM filter can follow the motor line exactly, then fly and log again."
     ],
     "cover": "assets/img/drone-frame.webp",
     "tint": "#e6d3d9",
@@ -99,18 +100,31 @@ window.PROJECTS = [
         "type": "video",
         "src": "assets/files/drone-frame/mode8-hd.mp4",
         "loop": true,
-        "caption": "Mode 8, 137 Hz: arms flapping with some top plate movement, crossed on the way up to hover"
+        "caption": "Mode 8, 137 Hz: arms flapping with some top plate movement. The props reach it just below hover"
       },
       {
         "type": "video",
         "src": "assets/files/drone-frame/mode11-hd.mp4",
         "loop": true,
-        "caption": "Mode 11, 277 Hz: the plates move apart and together, most of all under the flight controller. First mode above hover"
+        "caption": "Mode 11, 277 Hz: the plates move apart and together, most of all under the flight controller. The first mode above hover"
       },
       {
         "type": "image",
-        "src": "assets/files/drone-frame/campbell_diagram.webp",
-        "caption": "Campbell diagram: motor speed against frame modes. Circles are where the motors can excite a mode; hover lands between modes 10 and 11"
+        "src": "assets/files/drone-frame/campbell_diagram-481g.webp",
+        "wide": true,
+        "caption": "Campbell diagram: motor speed against frame modes. For the real 481 g, hover and the speed measured in flight both sit on modes 8 to 10"
+      },
+      {
+        "type": "image",
+        "src": "assets/files/drone-frame/gyro_noise_map.webp",
+        "wide": true,
+        "caption": "Maiden flight: gyro noise against motor output. The bright line climbing with throttle is the props; dashed lines are the predicted frame modes"
+      },
+      {
+        "type": "image",
+        "src": "assets/files/drone-frame/gyro_spectrum.webp",
+        "wide": true,
+        "caption": "Gyro spectrum over 89 s of flight, before and after Betaflight's filters. The motor peak at 157 Hz lands on mode 9"
       },
       {
         "type": "file",
