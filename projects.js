@@ -251,10 +251,20 @@ window.PROJECTS = [
         "caption": "Actuator base, 2 sheets"
       },
       {
+        "type": "image",
+        "src": "assets/files/rocketry-payload/mode-57hz.webp",
+        "caption": "57 Hz: the whole bus sways on its struts, and the top moves most. The colours compare parts with each other; the mm values are not real movement"
+      },
+      {
+        "type": "image",
+        "src": "assets/files/rocketry-payload/mode-244hz.webp",
+        "caption": "244 Hz: the struts bow, and the middle and bottom modules move most"
+      },
+      {
         "type": "video",
         "src": "assets/files/rocketry-payload/mode-shapes.mp4",
         "loop": true,
-        "caption": "Two of the bus's natural vibration shapes in Ansys, slowed down and exaggerated. Red moves most, blue least"
+        "caption": "The same two shapes moving, slowed down. The movement is exaggerated so you can see it"
       },
       {
         "type": "image",
