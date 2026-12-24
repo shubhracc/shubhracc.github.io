@@ -30,6 +30,105 @@
 */
 window.PROJECTS = [
   {
+    "id": "rocketry-payload",
+    "title": "Rocketry payload",
+    "when": "Fall 2026",
+    "where": "McMaster Rocketry",
+    "tags": [
+      "Drawings",
+      "Machining",
+      "Aluminum 6061",
+      "Ansys Mechanical",
+      "Python"
+    ],
+    "summary": "Our payload breaks and rejoins tensile coupons mid-flight. I modified the actuator base for a shorter-stroke actuator, drew it up for the machine shop, and simulated how the rocket's vibration reaches the experiments.",
+    "body": [
+      "The payload fractures tensile coupons during the flight and rejoins them, so we can see how the material behaves under real launch loads. I worked on the deformation models for the coupons and on bringing the payload's weight down, with parts designed for 3-axis CNC.",
+      "This drawing changes the actuator base to fit a 40 mm stroke actuator instead of a 50 mm one: 5 mm milled off each end to a final length of 75 mm, with the four M3 holes left exactly where they are. The notes are in English and Chinese because the part was going to an overseas shop.",
+      "In December 2026 I ran a vibration study of the whole payload bus in Ansys Mechanical. The three test modules sit on 3D-printed ASA plates stacked between four aluminum struts, and I wanted to know how much of the rocket's vibration gets through those plates.",
+      "To fit the model under the 128,000-node limit of the student version, I took out the small parts and put their weight back as point masses. I built Python scripts with Claude, Anthropic's AI assistant, that compare the full and simplified Onshape assemblies, log the mass and position of everything removed, and place it in Ansys at the right spot.",
+      "A modal analysis gave the natural frequencies, then I shook the base at 1 g from 20 to 1000 Hz in each direction. Two frequencies stand out. Near 58 Hz the whole bus sways on its struts and the top plate shakes about 26 times as hard as the base. Near 514 Hz, shaking up and down, the middle plate reaches about 37 times.",
+      "These are predictions, not measurements. The stiffness of the printed ASA (1.2 GPa) and the damping (2%) are estimates. When I tried stiffnesses from 0.8 to 2.0 GPa, the sway only moved from 55 to 62 Hz, but the modes where the modules rock on their plates moved from about 235 to 345 Hz. Next I'll bend-test a printed strip to get the real stiffness and compare the model with full-rate flight data."
+    ],
+    "cover": "assets/img/payload-bus.webp",
+    "tint": "#e8d6b2",
+    "coverOrbit": "30deg 75deg",
+    "media": [
+      {
+        "type": "model",
+        "src": "assets/models/payload-bus.glb",
+        "orbit": "30deg 75deg auto",
+        "caption": "The payload bus: three fracture test modules stacked between four aluminum struts"
+      },
+      {
+        "type": "image",
+        "src": "assets/files/rocketry-payload/render-module.webp",
+        "caption": "The modules up close. The yellow parts are the test specimens, and each module has its own stepper motor and lead screw"
+      },
+      {
+        "type": "image",
+        "src": "assets/files/rocketry-payload/render-top.webp",
+        "caption": "The top bulkhead, with its U-bolt and mounting hardware"
+      },
+      {
+        "type": "image",
+        "src": "assets/img/payload-on-plate.png",
+        "caption": "Payload mechanism on its mounting plate (Onshape)"
+      },
+      {
+        "type": "image",
+        "src": "assets/img/payload-mechanism.png",
+        "caption": "Mechanism on its own: stepper motor, lead screw and coupon holder"
+      },
+      {
+        "type": "drawing",
+        "pages": [
+          "assets/drawings/actuator-base-1.png",
+          "assets/drawings/actuator-base-2.png"
+        ],
+        "pdf": "assets/drawings/actuator-base.pdf",
+        "caption": "Actuator base, 2 sheets"
+      },
+      {
+        "type": "image",
+        "src": "assets/files/rocketry-payload/mode-57hz.webp",
+        "caption": "57 Hz: the whole bus sways on its struts, and the top moves most. The colours compare parts with each other; the mm values are not real movement"
+      },
+      {
+        "type": "image",
+        "src": "assets/files/rocketry-payload/mode-244hz.webp",
+        "caption": "244 Hz: the struts bow, and the middle and bottom modules move most"
+      },
+      {
+        "type": "video",
+        "src": "assets/files/rocketry-payload/mode-shapes.mp4",
+        "loop": true,
+        "caption": "The same two shapes moving, slowed down. The movement is exaggerated so you can see it"
+      },
+      {
+        "type": "image",
+        "src": "assets/files/rocketry-payload/plate-vibration.webp",
+        "wide": true,
+        "caption": "How hard each printed plate shakes compared with the base. Above the 1× line, the plate shakes harder than the base. The other sideways direction looks nearly the same"
+      },
+      {
+        "type": "code",
+        "src": "assets/files/rocketry-payload/log_removed.py",
+        "caption": "log_removed.py: logs the mass, position and mounting faces of parts removed from an Onshape assembly"
+      },
+      {
+        "type": "file",
+        "src": "assets/files/rocketry-payload/payload-bus-vibration-writeup.pdf",
+        "caption": "Read the write-up: what I did, the assumptions and why (PDF)"
+      },
+      {
+        "type": "file",
+        "src": "assets/files/rocketry-payload/payload-bus-fea-scripts.zip",
+        "caption": "Download the Onshape and Ansys scripts, with a README"
+      }
+    ]
+  },
+  {
     "id": "drone-frame",
     "title": "Drone frame vibration study",
     "when": "December 2026",
@@ -197,105 +296,6 @@ window.PROJECTS = [
         "src": "assets/models/hf-printhead-v2.glb",
         "orbit": "215deg 70deg auto",
         "caption": "Toolhead with hotend and cutter"
-      }
-    ]
-  },
-  {
-    "id": "rocketry-payload",
-    "title": "Rocketry payload",
-    "when": "Fall 2026",
-    "where": "McMaster Rocketry",
-    "tags": [
-      "Drawings",
-      "Machining",
-      "Aluminum 6061",
-      "Ansys Mechanical",
-      "Python"
-    ],
-    "summary": "Our payload breaks and rejoins tensile coupons mid-flight. I modified the actuator base for a shorter-stroke actuator, drew it up for the machine shop, and simulated how the rocket's vibration reaches the experiments.",
-    "body": [
-      "The payload fractures tensile coupons during the flight and rejoins them, so we can see how the material behaves under real launch loads. I worked on the deformation models for the coupons and on bringing the payload's weight down, with parts designed for 3-axis CNC.",
-      "This drawing changes the actuator base to fit a 40 mm stroke actuator instead of a 50 mm one: 5 mm milled off each end to a final length of 75 mm, with the four M3 holes left exactly where they are. The notes are in English and Chinese because the part was going to an overseas shop.",
-      "In December 2026 I ran a vibration study of the whole payload bus in Ansys Mechanical. The three test modules sit on 3D-printed ASA plates stacked between four aluminum struts, and I wanted to know how much of the rocket's vibration gets through those plates.",
-      "To fit the model under the 128,000-node limit of the student version, I took out the small parts and put their weight back as point masses. I built Python scripts with Claude, Anthropic's AI assistant, that compare the full and simplified Onshape assemblies, log the mass and position of everything removed, and place it in Ansys at the right spot.",
-      "A modal analysis gave the natural frequencies, then I shook the base at 1 g from 20 to 1000 Hz in each direction. Two frequencies stand out. Near 58 Hz the whole bus sways on its struts and the top plate shakes about 26 times as hard as the base. Near 514 Hz, shaking up and down, the middle plate reaches about 37 times.",
-      "These are predictions, not measurements. The stiffness of the printed ASA (1.2 GPa) and the damping (2%) are estimates. When I tried stiffnesses from 0.8 to 2.0 GPa, the sway only moved from 55 to 62 Hz, but the modes where the modules rock on their plates moved from about 235 to 345 Hz. Next I'll bend-test a printed strip to get the real stiffness and compare the model with full-rate flight data."
-    ],
-    "cover": "assets/img/payload-bus.webp",
-    "tint": "#e8d6b2",
-    "coverOrbit": "30deg 75deg",
-    "media": [
-      {
-        "type": "model",
-        "src": "assets/models/payload-bus.glb",
-        "orbit": "30deg 75deg auto",
-        "caption": "The payload bus: three fracture test modules stacked between four aluminum struts"
-      },
-      {
-        "type": "image",
-        "src": "assets/files/rocketry-payload/render-module.webp",
-        "caption": "The modules up close. The yellow parts are the test specimens, and each module has its own stepper motor and lead screw"
-      },
-      {
-        "type": "image",
-        "src": "assets/files/rocketry-payload/render-top.webp",
-        "caption": "The top bulkhead, with its U-bolt and mounting hardware"
-      },
-      {
-        "type": "image",
-        "src": "assets/img/payload-on-plate.png",
-        "caption": "Payload mechanism on its mounting plate (Onshape)"
-      },
-      {
-        "type": "image",
-        "src": "assets/img/payload-mechanism.png",
-        "caption": "Mechanism on its own: stepper motor, lead screw and coupon holder"
-      },
-      {
-        "type": "drawing",
-        "pages": [
-          "assets/drawings/actuator-base-1.png",
-          "assets/drawings/actuator-base-2.png"
-        ],
-        "pdf": "assets/drawings/actuator-base.pdf",
-        "caption": "Actuator base, 2 sheets"
-      },
-      {
-        "type": "image",
-        "src": "assets/files/rocketry-payload/mode-57hz.webp",
-        "caption": "57 Hz: the whole bus sways on its struts, and the top moves most. The colours compare parts with each other; the mm values are not real movement"
-      },
-      {
-        "type": "image",
-        "src": "assets/files/rocketry-payload/mode-244hz.webp",
-        "caption": "244 Hz: the struts bow, and the middle and bottom modules move most"
-      },
-      {
-        "type": "video",
-        "src": "assets/files/rocketry-payload/mode-shapes.mp4",
-        "loop": true,
-        "caption": "The same two shapes moving, slowed down. The movement is exaggerated so you can see it"
-      },
-      {
-        "type": "image",
-        "src": "assets/files/rocketry-payload/plate-vibration.webp",
-        "wide": true,
-        "caption": "How hard each printed plate shakes compared with the base. Above the 1× line, the plate shakes harder than the base. The other sideways direction looks nearly the same"
-      },
-      {
-        "type": "code",
-        "src": "assets/files/rocketry-payload/log_removed.py",
-        "caption": "log_removed.py: logs the mass, position and mounting faces of parts removed from an Onshape assembly"
-      },
-      {
-        "type": "file",
-        "src": "assets/files/rocketry-payload/payload-bus-vibration-writeup.pdf",
-        "caption": "Read the write-up: what I did, the assumptions and why (PDF)"
-      },
-      {
-        "type": "file",
-        "src": "assets/files/rocketry-payload/payload-bus-fea-scripts.zip",
-        "caption": "Download the Onshape and Ansys scripts, with a README"
       }
     ]
   },
