@@ -221,15 +221,25 @@ window.PROJECTS = [
       "A modal analysis gave the natural frequencies, then I shook the base at 1 g from 20 to 1000 Hz in each direction. Two frequencies stand out. Near 58 Hz the whole bus sways on its struts and the top plate shakes about 26 times as hard as the base. Near 514 Hz, shaking up and down, the middle plate reaches about 37 times.",
       "These are predictions, not measurements. The stiffness of the printed ASA (1.2 GPa) and the damping (2%) are estimates. When I tried stiffnesses from 0.8 to 2.0 GPa, the sway only moved from 55 to 62 Hz, but the modes where the modules rock on their plates moved from about 235 to 345 Hz. Next I'll bend-test a printed strip to get the real stiffness and compare the model with full-rate flight data."
     ],
-    "cover": "assets/img/payload-bay.webp",
+    "cover": "assets/img/payload-bus.webp",
     "tint": "#e8d6b2",
     "coverOrbit": "30deg 75deg",
     "media": [
       {
         "type": "model",
-        "src": "assets/models/payload-bay.glb",
+        "src": "assets/models/payload-bus.glb",
         "orbit": "30deg 75deg auto",
-        "caption": "Payload bay assembly"
+        "caption": "The payload bus: three fracture test modules stacked between four aluminum struts"
+      },
+      {
+        "type": "image",
+        "src": "assets/files/rocketry-payload/render-module.webp",
+        "caption": "The modules up close. The yellow parts are the test specimens, and each module has its own stepper motor and lead screw"
+      },
+      {
+        "type": "image",
+        "src": "assets/files/rocketry-payload/render-top.webp",
+        "caption": "The top bulkhead, with its U-bolt and mounting hardware"
       },
       {
         "type": "image",
